@@ -1,12 +1,10 @@
 <!-- FILE: packages/msgpack/README.md -->
-# JSONY MessagePack
+# JSONY {From memory to JSON and back}
 
 [![npm version](https://img.shields.io/npm/v/@kibibox/jsony-msgpack.svg)](https://www.npmjs.com/package/@kibibox/jsony-msgpack)
 [![Verify JSONY](https://github.com/kibibox/jsony/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/kibibox/jsony/actions/workflows/check.yml)
 
 Pronounced **JAY-suh-nee** · [Listen to JSONY](https://github.com/kibibox/jsony/blob/main/docs/sound/JSONY.mp3)
-
-**From memory to JSON and back.**
 
 [Website](https://kibibox.github.io/jsony/) · [Documentation](https://kibibox.github.io/jsony/docs/) · [Adapter guide](https://kibibox.github.io/jsony/docs/formats/) · [GitHub](https://github.com/kibibox/jsony) · [npm](https://www.npmjs.com/package/@kibibox/jsony-msgpack)
 

@@ -4,7 +4,7 @@ export const read = (f: string) => fs.readFileSync(f, "utf8");
 const { version }: { version: string } = JSON.parse(read("packages/core/package.json"));
 export const site = {
   name: "JSONY",
-  slogan: "From memory to JSON and back.",
+  slogan: "{From memory to JSON and back}",
   version,
   repo: "https://github.com/kibibox/jsony",
   company: "https://kibibox.com",

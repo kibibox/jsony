@@ -21,7 +21,7 @@ writeFileSync(
 h1{letter-spacing:-.06em;font-size:clamp(42px,6vw,76px);margin:0;line-height:1}p{margin:8px 0 24px}section,textarea,select{background:white;border:1px solid #d1dcd8;border-radius:10px;padding:16px}
 h2{display:flex;justify-content:space-between;gap:1em;font-size:16px;margin:0}small{color:#12695d;font-variant-numeric:tabular-nums}pre,textarea{font:14px/1.5 ui-monospace,monospace;overflow:auto;max-height:290px;white-space:pre-wrap;overflow-wrap:anywhere}select{font:inherit;padding:8px;margin-left:8px}textarea{width:100%;height:110px;margin-top:14px}output{display:block;color:#fff;background:#15584e;padding:14px 16px;margin:18px 0;border-radius:8px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
 </style>
-<header><div><h1>JSONY</h1><p>From memory to JSON and back.</p></div>
+<header><div><h1>JSONY {From memory to JSON and back}</h1></div>
 <label>Input<select id="sample"><option>Shared customer</option><option>Circular object</option><option>BigInt and undefined</option><option>Typed array</option><option>Custom JSON</option></select></label></header>
 <textarea hidden maxlength="50000" aria-label="Ordinary JSON">{"name":"Coffee","price":4.5,"active":true}</textarea><output aria-live="polite"></output><main></main>
 <script>${app.outputFiles[0]!.text.replaceAll("</script", "<\\/script")}</script></html>`,
