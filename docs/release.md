@@ -7,7 +7,7 @@ Use normal Git commits for development. Install dependencies with `npm ci` on No
 
 Review the proposed version and publisher before typing the requested confirmation. Only the patch increments automatically, including from 1.0.99 to 1.0.100. Major and minor changes require an explicit owner decision. The private workspace and wire profiles keep their own versions.
 
-The command updates manifests, exact core pins, lockfile, guides and changelog, runs the build and pushes a release commit normally. It publishes verified archives under `latest` in core, CBOR, MessagePack and BSON order. It verifies public metadata and downloaded bytes, pushes an annotated version tag and creates the GitHub release. Check the [Pages deployment](../website/github/ACTIVATION.md) and the [live version](https://kibibox.github.io/jsony/) after publication.
+The command updates manifests, exact core pins, lockfile, guides and changelog, runs the build and pushes a release commit normally. It publishes verified archives under `latest` in core, CBOR, MessagePack and BSON order. After each accepted upload it allows up to ten minutes of retry delays for registry metadata and archive propagation. Only public reads are retried. It verifies public metadata and downloaded bytes, pushes an annotated version tag and creates the GitHub release. The publisher waits for the [Pages deployment](../website/github/ACTIVATION.md) on the release commit and verifies the [live version](https://kibibox.github.io/jsony/) on the homepage, guides, benchmark header, archive instructions, llms.txt and capabilities.json. A failed deployment or stale documentation keeps the release pending. Retry from the same checkout after resolving the cause.
 
 ## Interrupted publication
 

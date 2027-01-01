@@ -73,7 +73,7 @@ type Publisher = {
 };
 type Registry = {
   listing(name: string): Promise<Listing | undefined>;
-  download(url: string): Promise<Buffer>;
+  download(url: string): Promise<Buffer | undefined>;
   publish(item: Artifact): void;
 };
 
@@ -91,6 +91,7 @@ const npmRegistry: Registry = {
   },
   async download(url) {
     const res = await publicRead(url);
+    if (res.status === 404) return undefined;
     assert(res.ok, "Public tarball HTTP " + res.status);
     return Buffer.from(await res.arrayBuffer());
   },
@@ -149,11 +150,13 @@ async function present(client: Registry, item: Artifact, version: string, publis
     item.name + " registry dependency mismatch",
   );
   assert.equal(doc["dist-tags"].latest, version, item.name + " latest tag mismatch");
-  assert.equal(
-    hash(await client.download(existing.dist.tarball)),
-    item.integrity,
-    item.name + " public bytes differ",
-  );
+  const bytes = await client.download(existing.dist.tarball);
+  // A known version with a missing archive must never be treated as safe to publish.
+  if (!bytes) {
+    assert(!publisher, item.name + " published archive not yet available");
+    return false;
+  }
+  assert.equal(hash(bytes), item.integrity, item.name + " public bytes differ");
   return true;
 }
 
@@ -172,6 +175,7 @@ export async function release(
   confirm?: () => Promise<boolean>,
   record: (message: string) => void = console.log,
   target = version,
+  wait: () => Promise<void> = () => delay(10000),
 ) {
   assert(publisher.user, "Missing npm authentication");
   assert.deepEqual(
@@ -201,8 +205,9 @@ export async function release(
         // Retry public reads only. Never retry an ambiguous write.
         for (let attempt = 0; ; attempt++) {
           if (await present(client, item, target)) break;
-          assert(attempt < 6, item.name + " not yet visible on npm");
-          await delay(3000);
+          assert(attempt < 60, item.name + " not yet visible on npm");
+          if (attempt % 6 === 0) record("Waiting for public metadata and archive for " + item.name);
+          await wait();
         }
       }
       done.add(item.name);
@@ -291,6 +296,70 @@ const status = () => git("status", "--porcelain", "--untracked-files=all");
 const head = () => git("rev-parse", "HEAD");
 const remote = (ref: string) => git("ls-remote", "--refs", "origin", ref).split(/\s/)[0];
 type Pending = { target: string; parent: string; tree: string; items: Artifact[] };
+
+export async function verifyLiveDocs(target: string, get: (route: string) => Promise<string>) {
+  for (const route of ["", "docs/", "getting-started/", "benchmarks/"]) {
+    const html = await get(route);
+    assert(html.includes("<small>v" + target + "</small>"), "Stale Pages version on /" + route);
+    if (route === "getting-started/") {
+      for (const suffix of ["", "-cbor", "-msgpack", "-bson"])
+        assert(html.includes("kibibox-jsony" + suffix + "-" + target + ".tgz"), "Stale archive instructions");
+    }
+  }
+  assert.equal((await get("llms.txt")).split("\n")[0], "# JSONY " + target);
+  assert.equal(JSON.parse(await get("capabilities.json")).version, target);
+}
+
+async function deployDocs(commit: string, target: string) {
+  type Run = { databaseId: number; status: string; conclusion: string | null };
+  const list = (): Run[] =>
+    JSON.parse(
+      gh(
+        "run",
+        "list",
+        "-R",
+        repo,
+        "--workflow",
+        "pages.yml",
+        "--event",
+        "workflow_dispatch",
+        "--commit",
+        commit,
+        "--json",
+        "databaseId,status,conclusion",
+      ),
+    );
+  const previous = new Set(list().map((run) => run.databaseId));
+  const output = gh("workflow", "run", "pages.yml", "-R", repo, "--ref", "main");
+  const id = output.match(/\/actions\/runs\/(\d+)/)?.[1];
+  console.log("Waiting for Pages deployment", output);
+  for (let attempt = 0; ; attempt++) {
+    assert(attempt < 90, "Pages deployment timed out");
+    const run = list().find((r) => (id ? String(r.databaseId) === id : !previous.has(r.databaseId)));
+    if (run?.status === "completed") {
+      assert.equal(run.conclusion, "success", "Pages deployment did not succeed");
+      break;
+    }
+    await delay(10000);
+  }
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await verifyLiveDocs(target, async (route) => {
+        const response = await fetch("https://kibibox.github.io/jsony/" + route, {
+          redirect: "error",
+          cache: "no-store",
+          signal: AbortSignal.timeout(15000),
+        });
+        assert(response.ok, "Public docs HTTP " + response.status + " on /" + route);
+        return response.text();
+      });
+      return;
+    } catch (error) {
+      if (attempt >= 40) throw error;
+      await delay(15000);
+    }
+  }
+}
 
 async function main() {
   assert.deepEqual(process.argv.slice(2), ["publish"]);
@@ -405,9 +474,10 @@ async function main() {
       "--title",
       "JSONY " + target,
     );
-  gh("workflow", "run", "pages.yml", "-R", repo, "--ref", "main");
+  await deployDocs(commit, target);
+  unchanged();
   fs.renameSync(record, record + "-" + target);
-  console.log("Published", tag, "and requested Pages deployment");
+  console.log("Published", tag, "and verified live documentation");
 }
 if (import.meta.main)
   main().catch((error: unknown) => {

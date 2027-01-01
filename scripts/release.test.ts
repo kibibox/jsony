@@ -95,7 +95,7 @@ for (const [name, body] of Object.entries({
 }
 
 import { createHash } from "node:crypto";
-import { checkVersion, nextPatch, prepare, preflight, release } from "./publish.ts";
+import { checkVersion, nextPatch, prepare, preflight, release, verifyLiveDocs } from "./publish.ts";
 import { registry, version } from "./release.ts";
 
 test("stable release requires canonical SemVer and a clean verified checkout", () => {
@@ -281,4 +281,70 @@ test("prepare aligns package and lock versions and leaves the workspace private"
     if (dir !== "packages/core") assert.equal(pkg.dependencies["@kibibox/jsony"], target);
     assert.deepEqual(lock[dir].dependencies, pkg.dependencies);
   }
+});
+
+test("publication checks deployed headers, archive instructions and integration metadata", async () => {
+  const html = "<small>v" + version + "</small>";
+  const pages: Record<string, string> = {
+    "": html,
+    "docs/": html,
+    "benchmarks/": html,
+    "getting-started/":
+      html +
+      ["", "-cbor", "-msgpack", "-bson"].map((s) => "kibibox-jsony" + s + "-" + version + ".tgz").join(" "),
+    "llms.txt": "# JSONY " + version + "\n",
+    "capabilities.json": JSON.stringify({ version }),
+  };
+  await verifyLiveDocs(version, async (route) => pages[route]!);
+  for (const stale of Object.keys(pages))
+    await assert.rejects(
+      verifyLiveDocs(version, async (route) =>
+        route === stale ? pages[route]!.replaceAll(version, "0.0.0") : pages[route]!,
+      ),
+    );
+  await assert.rejects(
+    verifyLiveDocs(version, async (route) => pages[route]!.replace("jsony-bson-", "missing-")),
+  );
+  await assert.rejects(
+    verifyLiveDocs(version, async () => {
+      throw Error("offline");
+    }),
+    /offline/,
+  );
+});
+
+test("delayed registry visibility never repeats an upload", async (t) => {
+  const { items, calls, client, publisher } = simulation(t);
+  let waits = 0;
+  const listing = client.listing;
+  client.listing = async (name) => (waits < 9 ? undefined : listing(name));
+  client.download = async (name) => (waits < 20 ? undefined : Buffer.from(name));
+  await release(
+    items,
+    publisher,
+    client,
+    async () => true,
+    () => {},
+    version,
+    async () => {
+      waits++;
+    },
+  );
+  assert.equal(waits, 20);
+  assert.deepEqual(
+    calls,
+    items.map((item) => item.name),
+  );
+});
+test("an existing version with missing bytes blocks publication", async (t) => {
+  const { client, calls, run, published, publisher } = simulation(t);
+  const name = "@kibibox/jsony";
+  published.add(name);
+  publisher.rights[name] = "read-write";
+  client.download = async () => undefined;
+  await assert.rejects(
+    run(async () => true),
+    /archive not yet available/,
+  );
+  assert.equal(calls.length, 0);
 });
