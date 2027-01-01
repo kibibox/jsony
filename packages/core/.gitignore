@@ -1,0 +1,3 @@
+# FILE: packages/core/.gitignore
+dist/
+node_modules/

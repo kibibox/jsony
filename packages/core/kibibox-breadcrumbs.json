@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "id": "urn:uuid:a1cc6b3c-c416-8e9b-a3ec-a167219053c5",
+  "parent": {
+    "id": "urn:uuid:46a82493-239a-4efa-810e-0ccaf3040533"
+  },
+  "metadata": {
+    "description": "Implements synchronous JSON-native data, metadata and graph identity.",
+    "entry": {
+      "$ref": "repo:///packages/core/README.md"
+    },
+    "languages": ["TypeScript"],
+    "role": "package",
+    "title": "JSON-native data engine"
+  },
+  "children": {
+    ".gitignore": {
+      "id": "urn:uuid:28d42a78-4809-4873-801a-1863e6f3cc89",
+      "kind": "file",
+      "metadata": {
+        "description": "Excludes local and generated working files from Git discovery."
+      }
+    },
+    "AGENTS.md": {
+      "id": "urn:uuid:f42f8c91-51b4-4dc0-b384-22a9937afd91",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to JSONY."
+      }
+    },
+    "README.md": {
+      "id": "urn:uuid:0ab39dd7-e1bd-4c39-a923-a4885e256fc7",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to JSONY."
+      }
+    },
+    "biome.json": {
+      "id": "urn:uuid:13a5e6c5-ec03-4642-8352-e51c6a62a92e",
+      "kind": "file",
+      "metadata": {
+        "description": "Configures formatting and lint rules for this scope."
+      }
+    },
+    "directory.ts": {
+      "id": "urn:uuid:a3838b48-c50f-456f-9cbb-7cdfef65fda2",
+      "kind": "file",
+      "metadata": {
+        "description": "Describes local entry points."
+      }
+    },
+    "docs": {
+      "id": "urn:uuid:a988d661-5800-8582-a03f-ef0f551c2e09",
+      "kind": "directory",
+      "metadata": {
+        "description": "JSONY grammar, plugins, graph identity and validation."
+      }
+    },
+    "package.json": {
+      "id": "urn:uuid:4f5b5896-7815-4470-8f37-683e7215f890",
+      "kind": "file",
+      "metadata": {
+        "description": "Defines package entry points, dependencies and npm tasks."
+      }
+    },
+    "scripts": {
+      "id": "urn:uuid:da519238-670f-8364-a378-744d70dc0a78",
+      "kind": "directory",
+      "metadata": {
+        "description": "JSONY · Scripts provides benchmarkAsync, Measurement, benchmark."
+      }
+    },
+    "src": {
+      "id": "urn:uuid:4b4cb0c9-6f40-8484-adbe-197adc85d187",
+      "kind": "directory",
+      "metadata": {
+        "description": "JSONY · Src provides wire, roundTrip, bad, canonical."
+      }
+    },
+    "tsconfig.build.json": {
+      "id": "urn:uuid:5ea0cd33-4f78-40ca-acb6-a55a7b75fd01",
+      "kind": "file",
+      "metadata": {
+        "description": "TypeScript settings for build in JSON-native data engine."
+      }
+    },
+    "tsconfig.json": {
+      "id": "urn:uuid:57ea4acb-df7a-4447-9cec-804f8444e6de",
+      "kind": "file",
+      "metadata": {
+        "description": "Sets the TypeScript compilation boundary and inherited compiler options."
+      }
+    },
+    "SECURITY.md": {
+      "id": "urn:uuid:d9f3bbbc-a5f4-4360-9038-3079c445284e",
+      "kind": "file"
+    }
+  }
+}

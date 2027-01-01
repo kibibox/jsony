@@ -1,0 +1,26 @@
+name: Verify JSONY
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run verify
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Verify static site in Chrome
+        if: matrix.node == 26
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run pages:validate

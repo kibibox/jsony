@@ -1,0 +1,12 @@
+// FILE: packages/core/src/impl-v1/directory.ts
+
+export const directory = {
+  version: 1,
+  kind: "source_collection",
+  organization: {
+    type: "collection",
+    representation: "file",
+    itemKind: "source_file",
+    extensions: ["ts"],
+  },
+} as const;

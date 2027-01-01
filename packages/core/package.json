@@ -1,0 +1,79 @@
+{
+  "name": "@kibibox/jsony",
+  "version": "1.0.3",
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "description": "JavaScript and TypeScript serialization for rich values, shared references, cycles and optional binary storage.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "default": "./dist/native.js"
+    },
+    "./binary": {
+      "types": "./dist/binary.d.ts",
+      "default": "./dist/binary.js"
+    },
+    "./dictionary": {
+      "types": "./dist/dictionary.d.ts",
+      "default": "./dist/dictionary.js"
+    },
+    "./storage": {
+      "types": "./dist/storage.d.ts",
+      "default": "./dist/storage.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "docs/ai-integration.md",
+    "docs/capabilities.json",
+    "docs/api.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test:unit": "node --test --import tsx 'src/**/*.test.unit.ts' 'scripts/**/*.test.unit.ts'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "biome check .",
+    "check:files": "node --import tsx scripts/check.ts",
+    "benchmark": "node --import tsx scripts/benchmark.ts",
+    "benchmark:async": "node --import tsx scripts/benchmark-async.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.13",
+    "@types/node": "22.20.2",
+    "tsx": "4.23.13",
+    "typescript": "7.0.2"
+  },
+  "keywords": [
+    "json",
+    "serialization",
+    "circular",
+    "graph",
+    "typescript"
+  ],
+  "homepage": "https://kibibox.github.io/jsony/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kibibox/jsony.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/kibibox/jsony/issues"
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "license": "MIT",
+  "author": {
+    "name": "Fedor Ilinykh"
+  }
+}

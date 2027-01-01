@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "id": "urn:uuid:26f4e3e0-e161-812d-ab00-74a26c741503",
+  "parent": {
+    "id": "urn:uuid:4b4cb0c9-6f40-8484-adbe-197adc85d187"
+  },
+  "metadata": {
+    "description": "JSONY · Src · Impl v1 provides deferred, asyncTypeCorpus, asyncGraph.",
+    "entry": {
+      "$ref": "repo:///packages/core/src/impl-v1/directory.ts"
+    },
+    "languages": ["TypeScript"],
+    "role": "implementation",
+    "title": "JSONY · Src · Impl v1"
+  },
+  "children": {
+    "adversarial.attack-regressions.test.unit.ts": {
+      "id": "urn:uuid:c0c6be6a-3179-40a1-9b3e-7757164487c9",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks fresh-instance aware recursion is bounded and guard releases."
+      }
+    },
+    "adversarial.regressions.test.unit.ts": {
+      "id": "urn:uuid:c5bf416b-13e9-41e7-ae8d-a53858f83501",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks regression: repeated JSONYAware container preserves shared identity."
+      }
+    },
+    "async.config.test.unit.ts": {
+      "id": "urn:uuid:6421cc3d-3e64-44a3-a508-3d4d23b7ea17",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks snapshot retains custom codec through explicit nested context after await."
+      }
+    },
+    "async.sync-laws.test.unit.ts": {
+      "id": "urn:uuid:4a6c6b98-b2b7-48df-8200-8d73ceaa2129",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks async laws over 500 deterministic mixed JSON trees."
+      }
+    },
+    "async.test-support.ts": {
+      "id": "urn:uuid:0e961f28-28ea-4b5b-903f-18b5895d3ad3",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports deferred, asyncTypeCorpus."
+      }
+    },
+    "async.test.unit.ts": {
+      "id": "urn:uuid:bf5eaaf2-256e-4c35-8be0-502eb61329f5",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks [graph] root Promise resolves object containing itself."
+      }
+    },
+    "async.ts": {
+      "id": "urn:uuid:aa515a63-62bb-4026-84fc-35d3e98f2a70",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports asyncGraph."
+      }
+    },
+    "aware.aware.test.unit.ts": {
+      "id": "urn:uuid:1d8b4337-f910-4791-869f-c5103e3a7823",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks aware: exact is metadata, not an implicit factory."
+      }
+    },
+    "aware.factories.test.unit.ts": {
+      "id": "urn:uuid:ebdede0d-a1b7-41d2-8c16-11dd1a5464d8",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks factory seam: application restores registered exact."
+      }
+    },
+    "directory.ts": {
+      "id": "urn:uuid:2d900079-8290-4bd8-ba6a-c71b7f3fe01c",
+      "kind": "file",
+      "metadata": {
+        "description": "Describes local entry points."
+      }
+    },
+    "facade.config.test.unit.ts": {
+      "id": "urn:uuid:9e6f1745-45b0-4501-9dbc-2f5fd125e632",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks configuration initially uses the canonical default set."
+      }
+    },
+    "facade.graph.test.unit.ts": {
+      "id": "urn:uuid:eb52cc7a-4ad4-4a6a-9dce-9a2201c754e2",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks graph: shared DAG ingress does not expand an exponential JSON tree first."
+      }
+    },
+    "facade.test.unit.ts": {
+      "id": "urn:uuid:54fb4b93-624e-44c2-a2a7-46befb5afb84",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks facade frozen identities and string/text distinction."
+      }
+    },
+    "facade.ts": {
+      "id": "urn:uuid:94c8a3be-12cd-4efc-941e-4f77e558c171",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports JSONY."
+      }
+    },
+    "graph.generated.test.unit.ts": {
+      "id": "urn:uuid:ce3ec018-f5e2-467f-9fb4-cd8f6d8802e0",
+      "kind": "file",
+      "metadata": {
+        "description": "Unit verification for JSONY · Src · Impl v1."
+      }
+    },
+    "graph.topology.test.unit.ts": {
+      "id": "urn:uuid:9e54a212-30fc-4580-acc8-3c9527b24407",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks graph: object-array-parent."
+      }
+    },
+    "hypotheses.test.unit.ts": {
+      "id": "urn:uuid:4b6277a0-67af-42f9-b067-a242f09147c8",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks hypotheses on external references preserve anchors without resolving authority."
+      }
+    },
+    "javascript.test.unit.ts": {
+      "id": "urn:uuid:058200d7-07fb-4d0b-b1fd-63686c1822ba",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks restoration re-entry across y4js calls is bounded."
+      }
+    },
+    "javascript.ts": {
+      "id": "urn:uuid:dd3c23b0-a256-447e-a80d-6bb9ea2e0a2b",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports js4y, y4js."
+      }
+    },
+    "js.boundaries.test.unit.ts": {
+      "id": "urn:uuid:c6798b93-0524-451c-9ccd-1354ae4139d4",
+      "kind": "file",
+      "metadata": {
+        "description": "Unit verification for JSONY · Src · Impl v1."
+      }
+    },
+    "js.matrix.test.unit.ts": {
+      "id": "urn:uuid:20ff2523-db0b-43b4-a686-d5d204cbd007",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks JS SEMANTICALLY_EQUIVALENT: null-prototype dictionary."
+      }
+    },
+    "offload.attack.test.unit.ts": {
+      "id": "urn:uuid:2a8b8c85-9459-4e36-ab22-0a0b342cfdd3",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks offload representation bounded across three payload orders of magnitude."
+      }
+    },
+    "offload.offload.test.unit.ts": {
+      "id": "urn:uuid:60a7f849-7184-44c5-8d23-6a3ad2852421",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks offload: document size independent of payload size."
+      }
+    },
+    "offload.test-support.ts": {
+      "id": "urn:uuid:e64e7026-6165-4af7-bf39-10ec12b0daff",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Kind, Payload, objectStore."
+      }
+    },
+    "plugins.attack.test.unit.ts": {
+      "id": "urn:uuid:bc8aef1a-8df5-44a3-ab5f-f6416ebb174b",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks aware container containing its original instance rejects re-entry."
+      }
+    },
+    "plugins.plugins.test.unit.ts": {
+      "id": "urn:uuid:01a99bb3-4b6a-42f3-9f33-4af5e7c29bd2",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks plugins: zero candidates."
+      }
+    },
+    "references.attack.test.unit.ts": {
+      "id": "urn:uuid:a60a1642-1427-450a-b2c7-aaf87bd8e806",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks local anchors are document-scoped, even after successful prior resolution."
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Independent readers
+
+The cbor-x tests read and write ordinary maps, arrays, strings, numbers, booleans and null across implementations. They inspect the backing byte string and a large bignum. Other readers see graph and plugin records as maps. They need JSONY rules for object identity, views, dates, maps and sets. Arbitrary non-string map keys, shared-reference tags, date tags, private extension records and indefinite streams are outside this profile. Binary testing includes Buffer input, truncated prefixes, independent processes and an offline Chrome writer. The standard does not guarantee JavaScript runtime type fidelity. See [binary](binary.md).

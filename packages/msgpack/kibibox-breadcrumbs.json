@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "urn:uuid:95ff8f12-aa4f-444e-beb1-71b3fb6ab4d5",
+  "parent": {
+    "id": "urn:uuid:46a82493-239a-4efa-810e-0ccaf3040533"
+  },
+  "metadata": {
+    "title": "msgpack"
+  },
+  "children": {
+    "README.md": {
+      "id": "urn:uuid:a852fafa-0bf6-465b-b4c5-61483f80a2fd",
+      "kind": "file"
+    },
+    "index.test.unit.ts": {
+      "id": "urn:uuid:791c6084-13f5-4eba-a12d-2b5140665408",
+      "kind": "file"
+    },
+    "index.ts": {
+      "id": "urn:uuid:b580335b-8986-4636-b0b0-5e57f8b351b4",
+      "kind": "file"
+    },
+    "package.json": {
+      "id": "urn:uuid:15466e21-cc1c-4d9e-93a7-a2c70344cc52",
+      "kind": "file"
+    },
+    "tsconfig.json": {
+      "id": "urn:uuid:c292552a-dba7-4ab9-b160-8eecebe95be1",
+      "kind": "file"
+    }
+  }
+}

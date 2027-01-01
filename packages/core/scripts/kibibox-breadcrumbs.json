@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "urn:uuid:da519238-670f-8364-a378-744d70dc0a78",
+  "parent": {
+    "id": "urn:uuid:a1cc6b3c-c416-8e9b-a3ec-a167219053c5"
+  },
+  "metadata": {
+    "description": "JSONY · Scripts provides benchmarkAsync, Measurement, benchmark.",
+    "entry": {
+      "$ref": "repo:///packages/core/scripts/directory.ts"
+    },
+    "languages": ["TypeScript"],
+    "role": "scripts",
+    "title": "JSONY · Scripts"
+  },
+  "children": {
+    "benchmark-async.test.unit.ts": {
+      "id": "urn:uuid:0a7c7fdf-36f9-4c2f-bf7f-d9acff5c6c7d",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks async benchmark reports real operations and restores defaults without timing gates."
+      }
+    },
+    "benchmark-async.ts": {
+      "id": "urn:uuid:8ba8fe60-d599-45d4-a7c8-45428dd01179",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports benchmarkAsync."
+      }
+    },
+    "benchmark.test.unit.ts": {
+      "id": "urn:uuid:f09e749b-b222-4a7b-81f0-a6cb2f0d917e",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks benchmark reports comparisons and unsupported operations without timing gates."
+      }
+    },
+    "benchmark.ts": {
+      "id": "urn:uuid:f7e31ea7-f41e-489c-b5cb-8994f7dd25c6",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Measurement, benchmark."
+      }
+    },
+    "check.ts": {
+      "id": "urn:uuid:ca90eee6-6779-48ed-b8fe-4bee62c943ea",
+      "kind": "file",
+      "metadata": {
+        "description": "JSONY · Scripts logic including walk."
+      }
+    },
+    "directory.ts": {
+      "id": "urn:uuid:81a54978-aa98-4c20-b7cd-57090a2234e6",
+      "kind": "file",
+      "metadata": {
+        "description": "Describes local entry points."
+      }
+    }
+  }
+}

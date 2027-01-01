@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "urn:uuid:60d3c458-082f-4134-8b78-d009c67be311",
+  "metadata": {
+    "description": "JSONY static site website/src/build files."
+  },
+  "parent": {
+    "id": "urn:uuid:4894dbae-f572-4627-a6df-ed3581bd8f36"
+  },
+  "children": {
+    "build.ts": {
+      "id": "urn:uuid:79e7dabf-9756-4839-afee-c20ea98d797a",
+      "kind": "file"
+    },
+    "check.ts": {
+      "id": "urn:uuid:b3ebac31-e78d-47cb-a6ab-15b01c1962eb",
+      "kind": "file"
+    },
+    "components.ts": {
+      "id": "urn:uuid:8e9f676e-7e4d-4387-a69a-2391273a9da7",
+      "kind": "file"
+    },
+    "config.ts": {
+      "id": "urn:uuid:07992e11-28bb-4c6a-a470-deede91d5816",
+      "kind": "file"
+    },
+    "content.ts": {
+      "id": "urn:uuid:ca981dbe-f946-413e-a187-664393fd5240",
+      "kind": "file"
+    },
+    "server.ts": {
+      "id": "urn:uuid:dc1d2da1-8ca0-4528-a215-bb926e9818da",
+      "kind": "file"
+    }
+  }
+}

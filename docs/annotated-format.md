@@ -1,0 +1,3 @@
+# Annotated 1
+
+Import `JSONY` from `@kibibox/jsony` and use `JSONY.document`. Every node carries $m with type object, array, null, number, boolean, string or reference. Object fields contain nodes and cannot start with $. Array nodes have only $m and $a, a dense list of nodes. Other nodes have only $m and $v. Primitive payloads match their types. Reference and numeric conventions appear in [compact format](compact-format.md). Additional ordinary metadata survives document operations. exact is a nonblank string. A plugin identifies a registered object payload. Never resolve a class by its input name. See [facade](../packages/core/docs/facade.md) and [plugins](../packages/core/docs/plugins.md).

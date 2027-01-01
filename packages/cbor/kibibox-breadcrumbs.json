@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "urn:uuid:7204b9e1-4673-4cf0-b888-6921784f6fc0",
+  "parent": {
+    "id": "urn:uuid:46a82493-239a-4efa-810e-0ccaf3040533"
+  },
+  "metadata": {
+    "title": "CBOR"
+  },
+  "children": {
+    "README.md": {
+      "id": "urn:uuid:c6a7a625-46e2-4ae5-b62a-154b890df900",
+      "kind": "file"
+    },
+    "index.test.unit.ts": {
+      "id": "urn:uuid:edefd9dc-c0f3-40fc-8146-d3fb9af66c25",
+      "kind": "file"
+    },
+    "index.ts": {
+      "id": "urn:uuid:9659d029-16e1-4d17-a28c-3c59718547ba",
+      "kind": "file"
+    },
+    "package.json": {
+      "id": "urn:uuid:86a9f23e-555a-4b6f-aa57-b42238de55cc",
+      "kind": "file"
+    },
+    "tsconfig.json": {
+      "id": "urn:uuid:348505a1-1a50-4476-9b55-6635ccbd74f6",
+      "kind": "file"
+    }
+  }
+}

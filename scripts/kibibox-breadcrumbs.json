@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "urn:uuid:7d358158-17a1-4aa8-8cbb-08249d494511",
+  "metadata": {
+    "description": "Maintained jsony scripts/ files."
+  },
+  "parent": {
+    "id": "urn:uuid:879b73d6-1a0f-4d83-8e2c-9f44d5837c1f"
+  },
+  "children": {
+    "naming.ts": {
+      "id": "urn:uuid:1990a011-9a95-4665-91e2-085e41284faa",
+      "kind": "file"
+    },
+    "naming.test.ts": {
+      "id": "urn:uuid:60720900-62b8-41b6-97c4-11a8ac746175",
+      "kind": "file"
+    },
+    "check.ts": {
+      "id": "urn:uuid:3451c3e2-a865-44b1-8230-8d8c4b51c6a0",
+      "kind": "file"
+    },
+    "compare.ts": {
+      "id": "urn:uuid:5e6c0472-a2e8-437b-8e3d-37c59f17f211",
+      "kind": "file"
+    },
+    "docs.ts": {
+      "id": "urn:uuid:e4023976-6297-48b9-ba51-4e267f7b9455",
+      "kind": "file"
+    },
+    "pack.ts": {
+      "id": "urn:uuid:d5781848-16da-40fb-a74d-d1f75bce5523",
+      "kind": "file"
+    },
+    "playground.ts": {
+      "id": "urn:uuid:81f76a1a-d6e9-43c9-b77f-afb4b5b78a09",
+      "kind": "file"
+    },
+    "transport.ts": {
+      "id": "urn:uuid:ad5c1c0b-97bd-4fad-8862-d4f11048018a",
+      "kind": "file"
+    },
+    "adapters.ts": {
+      "id": "urn:uuid:0b2b1982-4800-4531-929d-396cffa49a90",
+      "kind": "file"
+    },
+    "conformance.ts": {
+      "id": "urn:uuid:2b793d4f-eb42-4f54-a1c9-820f2a8d5a28",
+      "kind": "file"
+    },
+    "formats.ts": {
+      "id": "urn:uuid:06d2efaf-ec8f-4abf-8b33-792f0f905640",
+      "kind": "file"
+    },
+    "mutations.ts": {
+      "id": "urn:uuid:34455991-a1a9-41d6-8810-0c0e72e9ecdc",
+      "kind": "file"
+    }
+  }
+}

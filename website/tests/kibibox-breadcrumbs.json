@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "urn:uuid:a4745328-5557-4798-bc12-7cd19b815bbf",
+  "metadata": {
+    "description": "JSONY static site website/tests files."
+  },
+  "parent": {
+    "id": "urn:uuid:ef399f57-e615-4c93-9237-6978159315a3"
+  },
+  "children": {
+    "run.ts": {
+      "id": "urn:uuid:c78e49ad-e18a-4065-a444-000abef77a75",
+      "kind": "file"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Storage
+
+Run `node examples/storage.ts` after building. It saves one UTF-8 JSON file and one CBOR file, concatenates independent CBOR items per [RFC 8742](https://www.rfc-editor.org/rfc/rfc8742), and starts a new reader process. Its application envelope carries format "jsony-compact/1" and data. Check the discriminator before accepting data. For mixed formats select the decoder using a trusted column or file manifest before decoding. CBOR.sequence consumes a bounded in-memory sequence, yielding one record at a time. A partial final item throws. Loss of a whole final item needs external detection.
+
+Use plain JSON for simple configuration, compact text for API responses and inspectable snapshots, and CBOR for binary columns, typed engineering data and independent cache records. Store a whole graph in one item. Budget for both encoded and restored state. Backups need verified restores and migration tests. Applications own locking, atomic replacement, transactions, flushing, durability, permissions, encryption, integrity, migrations and interrupted-write recovery.
+
+Run `node examples/dictionaries.ts` on Node 26 for files, a trusted registry retry and SQLite BLOB examples across all three codecs. This disposable cache rebuilds from authoritative JSON. It intentionally stores the dictionary fingerprint once in a generation row. Keep the mapping and generation metadata together. Database transactions in this example are application code.

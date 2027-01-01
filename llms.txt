@@ -1,0 +1,22 @@
+# JSONY 1.0.3
+
+> Import JSONY from @kibibox/jsony for value round trips. JSONY.document parses annotated documents.
+> JSONY.enrich builds an annotated document. JSONY.plain and JSONY.simplify project to JSON values and text. JSONY.asyncEnrich and JSONY.asyncStringify materialize annotated documents and text. Only JSONY.document controls document plugins.
+
+- [Integration](packages/core/docs/ai-integration.md)
+- [API](packages/core/docs/api.md)
+- [Capabilities](packages/core/docs/capabilities.json)
+- [Examples](examples/run.ts)
+- [Safety](SECURITY.md)
+- [Plugins](packages/core/docs/plugins.md)
+- [Binary codecs and limits](docs/formats.md)
+- [Shared property dictionaries](docs/dictionaries.md)
+- [SQLite and file examples](examples/dictionaries.ts)
+
+- [Optional asynchronous storage](docs/external-binary-storage.md) — @kibibox/jsony/storage, provider put/get, explicit eager, reference or lazy retrieval.
+- [Semantic comparisons](docs/rc2c.md)
+
+- [Compatibility and migration](docs/compatibility.md)
+- [Notation](docs/configuration.md)
+- [Annotated V1](docs/annotated-format.md)
+- [Compact V1](docs/compact-format.md)

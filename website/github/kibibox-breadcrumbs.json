@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "urn:uuid:ce6de938-6251-4c1b-80c5-e43fa6af8004",
+  "metadata": {
+    "description": "JSONY static site website/github files."
+  },
+  "parent": {
+    "id": "urn:uuid:ef399f57-e615-4c93-9237-6978159315a3"
+  },
+  "children": {
+    "ACTIVATION.md": {
+      "id": "urn:uuid:e223bbd1-2ad7-496e-81fa-c6d47d608eee",
+      "kind": "file"
+    },
+    "pages.yml.template": {
+      "id": "urn:uuid:7131e6bd-e0ed-4d97-9808-4a3bdfa60290",
+      "kind": "file"
+    }
+  }
+}
