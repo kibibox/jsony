@@ -1,9 +1,7 @@
-# JSONY
+# JSONY {From memory to JSON and back}
 
 [![npm version](https://img.shields.io/npm/v/@kibibox/jsony.svg)](https://www.npmjs.com/package/@kibibox/jsony)
 [![Verify JSONY](https://github.com/kibibox/jsony/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/kibibox/jsony/actions/workflows/check.yml)
-
-From memory to JSON and back.
 
 [Website](https://kibibox.github.io/jsony/) · [Documentation](https://kibibox.github.io/jsony/docs/) · [Playground](https://kibibox.github.io/jsony/playground/) · [npm](https://www.npmjs.com/package/@kibibox/jsony) · [GitHub](https://github.com/kibibox/jsony)
 

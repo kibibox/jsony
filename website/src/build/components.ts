@@ -137,7 +137,7 @@ const copy = JSONY.parse(JSONY.stringify(order));
     ["External attachments", "Read metadata first and fetch bytes on demand.", "storage"],
     ["Custom types", "Give application values a versioned semantic identity.", "plugins"],
   ];
-  return `<section class="hero"><div><div class="eyebrow">JavaScript serialization</div><h1>${site.name}</h1><h2>${site.slogan}</h2><p>${routes[0]!.description}</p>
+  return `<section class="hero"><div><div class="eyebrow">JavaScript serialization</div><h1>${site.name} <span>{From memory to JSON and back}</span></h1><p>${routes[0]!.description}</p>
 <div class="actions"><a class="primary" href="${base}getting-started/">Get started →</a><a href="${base}playground/">Open playground</a></div>
 <small>${states[site.state]}</small><p><a href="${site.repo}">View on GitHub ↗</a></p></div>
 <div class="terminal"><div class="filename">order.mjs <span>Round trip</span></div>${code('import { JSONY } from "@kibibox/jsony";\n\n' + sample, "js")}<div class="checks">${Object.entries(

@@ -232,12 +232,15 @@ aside strong,
 .hero h1 {
   font-size: clamp(76px, 8.4vw, 120px);
   letter-spacing: -0.078em;
-  margin: 14px 0 10px;
+  margin: 14px 0 0;
   line-height: 1.05;
 }
-.hero h2 {
+.hero h1 span {
   font-size: clamp(24px, 2.35vw, 36px);
-  margin: 0;
+  display: block;
+  letter-spacing: -0.042em;
+  line-height: 1.18;
+  margin-top: 10px;
   max-width: 26ch;
 }
 .hero p {
