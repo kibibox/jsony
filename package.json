@@ -33,6 +33,7 @@
     "example:basic": "node examples/run.ts basic",
     "example:references": "node examples/run.ts references",
     "example:plugins": "node examples/run.ts plugins",
+    "benchmark:website": "node scripts/equivalence.ts --website",
     "benchmark:semantics": "node scripts/equivalence.ts",
     "benchmark:attachments": "node scripts/attachments.ts",
     "test:storage": "node --test scripts/storage.test.ts",
@@ -75,6 +76,7 @@
     "parse5": "8.1.1",
     "puppeteer-core": "26.3.0",
     "serialize-javascript": "7.1.6",
+    "seroval": "1.9.13",
     "superjson": "2.2.7",
     "tsx": "4.23.13",
     "typescript": "7.0.2"

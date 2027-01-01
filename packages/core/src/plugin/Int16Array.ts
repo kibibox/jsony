@@ -1,6 +1,6 @@
 // FILE: packages/core/src/plugin/Int16Array.ts
 import type { JSONYPlugin } from "../contracts/types.ts";
-import { encodeFields, fields, read } from "./support.ts";
+import { encodeFields, fields, hasCustomKeys, read } from "./support.ts";
 export const Int16ArrayPlugin: JSONYPlugin = {
   name: "Int16Array",
   semantic: "jsony:js:Int16Array:1",
@@ -10,12 +10,7 @@ export const Int16ArrayPlugin: JSONYPlugin = {
     Object.getPrototypeOf(v) === Int16Array.prototype,
   toJSONY(value, context) {
     const v = value as Int16Array;
-    if (
-      Reflect.ownKeys(v).some(
-        (k) => typeof k !== "string" || !/^(0|[1-9][0-9]*)$/.test(k) || Number(k) >= v.length,
-      )
-    )
-      throw new TypeError("Int16Array custom properties unsupported");
+    if (hasCustomKeys(v)) throw new TypeError("Int16Array custom properties unsupported");
     return encodeFields(
       "jsony:js:Int16Array:1",
       {

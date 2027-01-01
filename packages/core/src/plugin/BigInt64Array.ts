@@ -1,6 +1,6 @@
 // FILE: packages/core/src/plugin/BigInt64Array.ts
 import type { JSONYPlugin } from "../contracts/types.ts";
-import { encodeFields, fields, read } from "./support.ts";
+import { encodeFields, fields, hasCustomKeys, read } from "./support.ts";
 export const BigInt64ArrayPlugin: JSONYPlugin = {
   name: "BigInt64Array",
   semantic: "jsony:js:BigInt64Array:1",
@@ -10,12 +10,7 @@ export const BigInt64ArrayPlugin: JSONYPlugin = {
     Object.getPrototypeOf(v) === BigInt64Array.prototype,
   toJSONY(value, context) {
     const v = value as BigInt64Array;
-    if (
-      Reflect.ownKeys(v).some(
-        (k) => typeof k !== "string" || !/^(0|[1-9][0-9]*)$/.test(k) || Number(k) >= v.length,
-      )
-    )
-      throw new TypeError("BigInt64Array custom properties unsupported");
+    if (hasCustomKeys(v)) throw new TypeError("BigInt64Array custom properties unsupported");
     return encodeFields(
       "jsony:js:BigInt64Array:1",
       {

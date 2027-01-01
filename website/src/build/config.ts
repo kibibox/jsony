@@ -194,7 +194,7 @@ const registry: [string, string, string, string, string][] = [
     "Benchmarks",
     "docs/rc2c.md",
     "Engineering",
-    "Compare historical RC2C measurements under equivalent restoration requirements.",
+    "Compare speed, size and restored values across six workloads. Only verified results enter the rankings.",
   ],
   [
     "docs/faq/",
@@ -224,13 +224,7 @@ const registry: [string, string, string, string, string][] = [
     "Project",
     "Read the copyright notice and terms for using JSONY.",
   ],
-  [
-    "docs/changes/",
-    "Changelog",
-    "CHANGELOG.md",
-    "Project",
-    `Explore the features of JSONY ${version}.`,
-  ],
+  ["docs/changes/", "Changelog", "CHANGELOG.md", "Project", `Explore the features of JSONY ${version}.`],
   [
     "playground/",
     "Playground",

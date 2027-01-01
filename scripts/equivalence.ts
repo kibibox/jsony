@@ -17,6 +17,13 @@ import { gzipSync } from "node:zlib";
 import os from "node:os";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import { toJSON, fromJSON } from "seroval";
+import { compressed, publishResults } from "./campaign.ts";
+const website = process.argv.includes("--website");
+if (website && (process.env.ONLY || process.env.LIBS || process.env.JSONY_BASELINE))
+  throw Error("Remove benchmark filters");
 const rows = Array.from({ length: 1000 }, (_, id) => ({ id, title: "Item " + id, active: id % 2 === 0 }));
 const date = (r: (typeof rows)[number]) => ({ ...r, when: new Date(r.id) });
 const big = (r: (typeof rows)[number]) => ({ ...date(r), big: 2n ** 70n + BigInt(r.id) });
@@ -32,13 +39,23 @@ circle.push(circle);
 map.set(map, set);
 set.add(map);
 const buf = new ArrayBuffer(32);
-let seed = 71;
-const bytes = Uint8Array.from(
-  { length: 8192 },
-  () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 24,
-);
+function randomBytes(length: number) {
+  let seed = 71;
+  return Uint8Array.from({ length }, () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 24);
+}
+const bytes = randomBytes(8192);
+const sharedDate = new Date(3);
+const baseline = process.env.JSONY_BASELINE;
+const previous: typeof J | undefined = baseline
+  ? (await import(pathToFileURL(baseline).href)).JSONY
+  : undefined;
+const current = J.create({ views: "full" });
+const before = previous?.create({ views: "full" });
 const fixtures = {
   A: {
+    ...(website
+      ? { ten: Array.from({ length: 10000 }, (_, id) => ({ id, title: "Item " + id, active: id % 2 === 0 })) }
+      : {}),
     primitive: 42,
     small: rows[1],
     nested: { items: rows.slice(0, 10), state: [true, null, 1, "a"] },
@@ -46,6 +63,21 @@ const fixtures = {
     rows,
   },
   B: {
+    ...(website
+      ? {
+          missing: { field: undefined },
+          regexp: Object.assign(/hello/gi, { lastIndex: 2 }),
+          big10: rows.map((r) => (r.id < 10 ? { ...r, big: 2n ** 70n } : r)),
+          big100: rows.map((r) => (r.id < 100 ? { ...r, big: 2n ** 70n } : r)),
+        }
+      : {}),
+    ...(before || website
+      ? {
+          bigOnly: rows.map((r) => ({ ...r, big: 2n ** 70n + BigInt(r.id) })),
+          sharedDate: rows.map((r) => ({ ...r, when: sharedDate })),
+          widths: [0n, 1n, -1n, 2n ** 53n + 1n, 2n ** 64n - 1n, -(2n ** 127n), 2n ** 1024n - 1n, 2n ** 8192n],
+        }
+      : {}),
     one: { when: new Date(1), text: new Date(1).toISOString() },
     dates: rows.map(date),
     big: rows.map(big),
@@ -64,6 +96,7 @@ const fixtures = {
     ),
   },
   C: {
+    ...(website ? { sharedBinary: { a: bytes, b: bytes } } : {}),
     shared: { a: shared, b: shared },
     branches: { a: { shared }, b: [shared] },
     self,
@@ -74,6 +107,18 @@ const fixtures = {
     connected: rows.slice(0, 100).map((r) => ({ r, shared, self, when: new Date(42) })),
   },
   D: {
+    ...(website
+      ? {
+          view: new DataView(buf, 2),
+          words: new Uint16Array([1, 65535]),
+          floats: new Float64Array([1.25, -1]),
+        }
+      : {}),
+    ...Object.fromEntries(
+      [32, 1024, 65536, 1048576]
+        .filter((n) => website || process.env.ONLY?.split(",").includes("u" + n))
+        .map((n) => ["u" + n, randomBytes(n)]),
+    ),
     bytes,
     zeros: new Uint8Array(8192),
     compressed: new Uint8Array(gzipSync(JSON.stringify(rows))),
@@ -92,6 +137,9 @@ const fixtures = {
     repeated: { self, a: bytes, b: bytes },
   },
 };
+const groups = website
+  ? { ...fixtures, F: { rows, big: fixtures.B.big, connected: fixtures.C.connected, bytes } }
+  : fixtures;
 type Wire = string | Uint8Array;
 type Candidate = [(value: unknown) => Wire, { decode(wire: Wire): unknown }["decode"]];
 const pair = (c: { stringify(value: unknown): string; parse(text: string): unknown }): Candidate => [
@@ -104,8 +152,17 @@ const binary = (c: { encode(value: unknown): Uint8Array; decode(bytes: Uint8Arra
 ];
 const pack = new Packr({ useRecords: false, variableMapSize: true });
 const base: Record<string, Candidate> = {
+  ...(website
+    ? {
+        seroval: [
+          (x: unknown) => JSON.stringify(toJSON(x)),
+          (s: string) => fromJSON(JSON.parse(s)),
+        ] as Candidate,
+      }
+    : {}),
   JSON: pair(JSON),
-  JSONY: pair(J.create({ views: "full" })),
+  ...(before ? { Before: pair(before) } : {}),
+  JSONY: pair(current),
   annotated: pair(annotated),
   superjson: pair(superjson),
   devalue: pair(devalue),
@@ -139,19 +196,27 @@ interface Result {
   reason?: string;
   bytes?: number;
   gzip?: number;
+  brotli?: number;
   raw?: number[][];
   stats?: { median: number; mean: number; p95: number; sd: number; ops: number }[];
 }
 const results: Result[] = [];
-const samples = Number(process.env.SAMPLES ?? 7);
+const samples = website ? 21 : Number(process.env.SAMPLES ?? 7);
 const measure = (f: () => unknown) => {
   const t = performance.now();
   f();
   return performance.now() - t;
 };
-for (const [category, group] of Object.entries(fixtures))
+for (const [category, group] of Object.entries(groups))
   for (const [name, x] of Object.entries(group)) {
     if (process.env.ONLY && !process.env.ONLY.split(",").includes(name)) continue;
+    if (before && name !== "buffer") {
+      const original = before.stringify(x);
+      const optimized = current.stringify(x);
+      assert.equal(optimized, original, name);
+      check(x, before.parse(optimized));
+      check(x, current.parse(original));
+    }
     const candidates: Record<string, Candidate> = {
       ...base,
       ...(name === "rows" ? dicts : {}),
@@ -174,14 +239,36 @@ for (const [category, group] of Object.entries(fixtures))
     };
     const active = [];
     for (const [lib, [enc, dec]] of Object.entries(candidates)) {
+      if (
+        website &&
+        !(
+          category === "F"
+            ? ["CBOR", "MessagePack", "BSON", "cborg", "msgpackr", "mongodb"]
+            : [
+                "JSONY",
+                "seroval",
+                "superjson",
+                "devalue",
+                "JSON",
+                "V8",
+                "flatted",
+                "knownDate",
+                "schema",
+                "tagged",
+                "graph",
+              ]
+        ).includes(lib)
+      )
+        continue;
       if (process.env.LIBS && !process.env.LIBS.split(",").includes(lib)) continue;
       const r: Result = { category, name, lib, status: "NOT TESTED" };
       results.push(r);
+      if (website && name === "u1048576" && ["JSON", "flatted"].includes(lib)) continue;
       try {
         const wire = enc(x),
           out = dec(wire);
         r.bytes = typeof wire === "string" ? Buffer.byteLength(wire) : wire.byteLength;
-        r.gzip = gzipSync(wire).length;
+        if (!website) r.gzip = gzipSync(wire).length;
         try {
           check(x, out);
         } catch {
@@ -193,6 +280,7 @@ for (const [category, group] of Object.entries(fixtures))
           lib.endsWith("ext")
             ? "EQUIVALENT UNDER DOCUMENTED PROFILE"
             : "FULLY EQUIVALENT";
+        if (website) Object.assign(r, compressed(wire));
         const round = () => dec(enc(x));
         round();
         round();
@@ -206,12 +294,13 @@ for (const [category, group] of Object.entries(fixtures))
       } catch (e) {
         if (!(e instanceof Error)) throw e;
         r.status =
-          e instanceof TypeError ||
-          e instanceof RangeError ||
-          /circular|unsupported|serialize/i.test(e.message)
+          /circular|unsupported|cannot serialize|bigint|cyclic|not supported|recursion|stack size/i.test(
+            e.message,
+          )
             ? "UNSUPPORTED"
             : "FAILED";
         r.reason = e.message.slice(0, 100);
+        if (website && r.status === "FAILED") console.warn(name, lib, r.reason);
       }
     }
     for (let i = 0; i < samples; i++)
@@ -231,15 +320,17 @@ for (const r of results)
         ops: 1000 / median,
       };
     });
-console.log(
-  JSON.stringify({
-    cpu: os.cpus()[0]!.model,
-    os: os.version(),
-    arch: os.arch(),
-    node: process.version,
-    seed: 71,
-    samples,
-    lock: createHash("sha256").update(fs.readFileSync("package-lock.json")).digest("hex"),
-    results,
-  }),
-);
+if (website) publishResults(results, samples);
+else
+  console.log(
+    JSON.stringify({
+      cpu: os.cpus()[0]!.model,
+      os: os.version(),
+      arch: os.arch(),
+      node: process.version,
+      seed: 71,
+      samples,
+      lock: createHash("sha256").update(fs.readFileSync("package-lock.json")).digest("hex"),
+      results,
+    }),
+  );

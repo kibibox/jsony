@@ -50,7 +50,13 @@ export function layout(
     next = docs[i + 1];
   const image = site.origin + assets.social;
   const extra =
-    path === "playground/" || path === "docs/graphs/" ? "lab" : path === "docs/storage/" ? "storage" : "";
+    path === "playground/" || path === "docs/graphs/"
+      ? "lab"
+      : path === "docs/storage/"
+        ? "storage"
+        : path === "benchmarks/"
+          ? "bench"
+          : "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">

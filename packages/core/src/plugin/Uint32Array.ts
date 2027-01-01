@@ -1,6 +1,6 @@
 // FILE: packages/core/src/plugin/Uint32Array.ts
 import type { JSONYPlugin } from "../contracts/types.ts";
-import { encodeFields, fields, read } from "./support.ts";
+import { encodeFields, fields, hasCustomKeys, read } from "./support.ts";
 export const Uint32ArrayPlugin: JSONYPlugin = {
   name: "Uint32Array",
   semantic: "jsony:js:Uint32Array:1",
@@ -10,12 +10,7 @@ export const Uint32ArrayPlugin: JSONYPlugin = {
     Object.getPrototypeOf(v) === Uint32Array.prototype,
   toJSONY(value, context) {
     const v = value as Uint32Array;
-    if (
-      Reflect.ownKeys(v).some(
-        (k) => typeof k !== "string" || !/^(0|[1-9][0-9]*)$/.test(k) || Number(k) >= v.length,
-      )
-    )
-      throw new TypeError("Uint32Array custom properties unsupported");
+    if (hasCustomKeys(v)) throw new TypeError("Uint32Array custom properties unsupported");
     return encodeFields(
       "jsony:js:Uint32Array:1",
       {

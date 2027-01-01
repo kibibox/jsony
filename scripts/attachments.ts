@@ -10,6 +10,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import assert from "node:assert/strict";
+import { compressed } from "./campaign.ts";
+const website = process.argv[3] === "--website";
 const sizes = [8192, 65536, 1048576, 10485760, 104857600];
 if (!process.argv[2]) {
   for (const size of sizes)
@@ -128,16 +130,18 @@ async function trial(method: string, x: Payload, shape: string, concurrency: num
       t = now(),
       wire = await target.encode(x),
       encode = now() - t,
-      mid = mem();
+      mid = website ? before : mem();
     const start = now(),
       y = (await target.decode(wire)) as {
         files: (Uint8Array | import("@kibibox/jsony/storage").BinaryReference)[];
       },
       decode = now() - start;
+    let elapsed = now() - t;
     let partialMs = 0;
     if (method === "partial") {
       const time = now(),
         b = await (y.files.at(-1) as import("@kibibox/jsony/storage").BinaryHandle).load();
+      elapsed = now() - t;
       partialMs = now() - time;
       check(x.files.at(-1), b);
     }
@@ -149,6 +153,10 @@ async function trial(method: string, x: Payload, shape: string, concurrency: num
         if (!ArrayBuffer.isView(b)) {
           assert.equal(b.kind, "Uint8Array");
           assert.equal(typeof b.id, "string");
+          if (website && "objects" in backend && backend.objects instanceof Map) {
+            check(x.files[i], backend.objects.get(b.id));
+            assert.equal("load" in b, method !== "reference");
+          }
         }
       }
       assert.equal(counters.downloads, Number(method === "partial"));
@@ -160,6 +168,7 @@ async function trial(method: string, x: Payload, shape: string, concurrency: num
     global.gc!();
     console.log(
       JSON.stringify({
+        ...(website ? { ...compressed(wire), elapsed } : {}),
         method,
         size,
         shape,
@@ -188,7 +197,8 @@ const bytes = Uint8Array.from({ length: Math.min(size, 65536) }, (_, i) => (i * 
 const b = new Uint8Array(size);
 for (let i = 0; i < size; i += bytes.length) b.set(bytes, i);
 const scenarios: [string, Uint8Array[]][] = [["single", [b]]];
-if (size === 8192 || size === 65536)
+if (website) scenarios.push(["equal", [b, b.slice(), b.slice()]]);
+else if (size === 8192 || size === 65536)
   for (const n of [10, 100])
     for (const shape of ["alias", "equal", "distinct"])
       scenarios.push([
@@ -200,22 +210,24 @@ if (size === 8192 || size === 65536)
           return a;
         }),
       ]);
-if (size === 65536) scenarios.push(["mixed", [Uint8Array.of(1), b]]);
+if (!website && size === 65536) scenarios.push(["mixed", [Uint8Array.of(1), b]]);
 for (const [shape, files] of scenarios) {
-  const selected = methods.filter(
-    (k) =>
-      ["external", "sha", "lazy", "reference", "partial"].includes(k) ||
-      (shape !== "mixed" && k === "native") ||
-      (shape === "single" && size <= 10485760 && (k === "base64" || size <= 1048576)),
-  );
-  if (shape === "single" && size <= 10485760) selected.push("disk");
+  const selected = website
+    ? ["JSONY", "native", "external", "reference", "lazy", "partial", "sha"]
+    : methods.filter(
+        (k) =>
+          ["external", "sha", "lazy", "reference", "partial"].includes(k) ||
+          (shape !== "mixed" && k === "native") ||
+          (shape === "single" && size <= 10485760 && (k === "base64" || size <= 1048576)),
+      );
+  if (!website && shape === "single" && size <= 10485760) selected.push("disk");
   const x = { files };
-  for (let i = -1; i < 3; i++) {
+  for (let i = website ? -2 : -1; i < (website ? 21 : 3); i++) {
     const t = now();
     digest(b);
     console.log(JSON.stringify({ method: "hash", ms: now() - t, size, shape, iteration: i }));
     for (let j = 0; j < selected.length; j++)
-      await trial(selected[(j + i + 1) % selected.length]!, x, shape, 4, i);
+      await trial(selected[(j + i + selected.length) % selected.length]!, x, shape, 4, i);
   }
   if (shape === "distinct" && files.length === 100)
     for (const n of [1, 2, 8, 16]) for (let i = 0; i < 3; i++) await trial("external", x, shape, n, i);

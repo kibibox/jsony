@@ -189,9 +189,6 @@ export function compose(page: import("./config.ts").Route, base: string): { body
       intro;
   if (p === "docs/annotated/")
     intro += "<p>The same object in compact form and then annotated V1.</p>" + comparison;
-  if (p === "benchmarks/")
-    intro =
-      "<blockquote>Historical measurements · RC2C on Apple M4, Node 26.14.0. These are separate experiments. A schema-specific converter can be faster than general restoration.</blockquote>";
   if (p === "docs/api/")
     end =
       '<p><a href="' +
@@ -199,28 +196,6 @@ export function compose(page: import("./config.ts").Route, base: string): { body
       'capabilities.json">Machine-readable capabilities</a> · <a href="' +
       base +
       'llms.txt">Integration index</a></p>';
-  if (p === "benchmarks/") {
-    const table = new Marked().lexer(text).find((token) => token.type === "table");
-    const rows = [0, 2, 4].map((i, j) => {
-      if (!table || !("rows" in table)) throw Error("Missing benchmark table");
-      const [, compact, native] = table.rows[i] ?? [];
-      if (!compact || !native) throw Error("Missing benchmark row");
-      return (
-        '<tr><th scope="row">' +
-        ["Ordinary · 1,000 rows", "Date + BigInt · 1,000 rows", "Connected · 100 rows"][j] +
-        "</th><td>" +
-        esc(compact.text) +
-        "</td><td>" +
-        esc(native.text) +
-        "</td></tr>"
-      );
-    });
-    intro +=
-      '<div class="scroll" tabindex="0"><table><caption>Median round trip in milliseconds</caption><thead><tr><th>Fixture</th><th>Compact</th><th>Native solution</th></tr></thead><tbody>' +
-      rows.join("") +
-      "</tbody></table></div><p>Only the first row uses plain JSON. The other two native solutions add a conversion step to recover types or links.</p>";
-    text = "## Reproduce the measurements\n\n" + text;
-  }
   if (p === "docs/plugins/") {
     const example = read("examples/run.ts")
       .split("async plugins() {")[1]!

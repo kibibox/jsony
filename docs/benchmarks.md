@@ -1,5 +1,7 @@
 # RC2B benchmark notes
 
+See the [paired compact measurements against 1.0.1](rc2c.md) for the Date, BigInt, graph and typed-array follow-up. The historical results below use different fixtures and methods.
+
 See the [historical 43-fixture table](rc2b-results.md). For current results run npm run build and npm run benchmark:comparative. Find samples under .dev-artifacts/packages/full. Keep cloning and serialization separate. A failed default path threw, a lossy result failed the fixture oracle. Direct BSON needs a document root. JS classes, custom extensions and structuredClone have different domains. See the [historical RC2 method](comparison.md).
 
 For the dictionary and compression campaign run `OUT=results.json node --expose-gc scripts/formats.ts`. A quick pass accepts --quick. Use ROTATE=3, 7 and 11 for the three rotated quick processes. Seed 42135 generates 100 independently encoded records, each with 24 distinct 22-character field names and 14-character pseudo-random text values. The application vocabulary is specified up front. This favorable 100% coverage scenario measures reuse of known names. An independent training experiment uses separate 30-field training and 20-field evaluation structures. Its policies cover 16 through 4,096 entries and all useful names, with 4,436 useful keys in the measured training set.

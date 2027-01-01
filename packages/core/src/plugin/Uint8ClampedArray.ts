@@ -1,6 +1,6 @@
 // FILE: packages/core/src/plugin/Uint8ClampedArray.ts
 import type { JSONYPlugin } from "../contracts/types.ts";
-import { encodeFields, fields, read } from "./support.ts";
+import { encodeFields, fields, hasCustomKeys, read } from "./support.ts";
 export const Uint8ClampedArrayPlugin: JSONYPlugin = {
   name: "Uint8ClampedArray",
   semantic: "jsony:js:Uint8ClampedArray:1",
@@ -10,12 +10,7 @@ export const Uint8ClampedArrayPlugin: JSONYPlugin = {
     Object.getPrototypeOf(v) === Uint8ClampedArray.prototype,
   toJSONY(value, context) {
     const v = value as Uint8ClampedArray;
-    if (
-      Reflect.ownKeys(v).some(
-        (k) => typeof k !== "string" || !/^(0|[1-9][0-9]*)$/.test(k) || Number(k) >= v.length,
-      )
-    )
-      throw new TypeError("Uint8ClampedArray custom properties unsupported");
+    if (hasCustomKeys(v)) throw new TypeError("Uint8ClampedArray custom properties unsupported");
     return encodeFields(
       "jsony:js:Uint8ClampedArray:1",
       { buffer: v.buffer, byteOffset: v.byteOffset, length: v.length },

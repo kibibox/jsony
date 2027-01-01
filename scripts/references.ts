@@ -146,6 +146,13 @@ export function check(a: unknown, b: unknown) {
       assert(y instanceof Date && +x === +y);
       return;
     }
+    if (Array.isArray(x)) assert(Array.isArray(y) && x.length === y.length);
+    if (x instanceof RegExp) {
+      assert(
+        y instanceof RegExp && x.source === y.source && x.flags === y.flags && x.lastIndex === y.lastIndex,
+      );
+      return;
+    }
     if (ArrayBuffer.isView(x)) {
       assert(ArrayBuffer.isView(y));
       assert(x.byteOffset === y.byteOffset && x.byteLength === y.byteLength);

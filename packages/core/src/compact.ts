@@ -1,16 +1,50 @@
 // FILE: packages/core/src/compact.ts
 import type { JSONValue, JSONYNode, JSONYOptions, JSONYArray, JSONYPrimitive } from "./contracts/types.ts";
-import { assertJSON, fail, isRecord, keys, validateJSONY } from "./contracts/validate.ts";
+import { assertJSON, fail, indexExpanded, isRecord, keys, validateJSONY } from "./contracts/validate.ts";
 import { snapshotPlugins } from "./impl-v1/facade.ts";
 import { asyncGraph } from "./impl-v1/async.ts";
 import { defaultSystemPlugins, defaultJSONYPlugins } from "./plugin/index.ts";
-import { restoreDocument } from "./impl-v1/javascript.ts";
+import { restoreDocument, restoringPlugin } from "./impl-v1/javascript.ts";
+import { DatePlugin, dateMilliseconds, validMilliseconds } from "./plugin/Date.ts";
 export interface CompactOptions extends JSONYOptions {
   readonly views?: "full" | "reject-partial";
   readonly prefix?: string;
   readonly keys?: { readonly meta: string; readonly array: string; readonly value: string };
 }
 type RecordValue = Record<string, JSONValue>;
+const decimal = (x: unknown): x is string => typeof x === "string" && /^(0|-?[1-9][0-9]*)$/.test(x);
+
+// Exact leaf envelopes only. Extra metadata (including an anchor) needs the
+// full document pass. The scan handles depth and reserved keys separately.
+function simpleLeaf(node: Record<string, unknown>, meta: unknown): boolean {
+  if (!isRecord(meta) || !Object.hasOwn(meta, "type") || Object.keys(node).length !== 2) return false;
+  if (meta.type === "bigint")
+    return Object.keys(meta).length === 1 && Object.hasOwn(node, "$v") && decimal(node.$v);
+  return (
+    meta.type === "object" &&
+    Object.keys(meta).length === 2 &&
+    Object.hasOwn(meta, "plugin") &&
+    meta.plugin === DatePlugin.semantic &&
+    Object.hasOwn(node, "milliseconds") &&
+    validMilliseconds(node.milliseconds)
+  );
+}
+
+// The entire tree was checked before modifying any fresh JSON.parse container.
+function restoreLeaves(x: unknown): unknown {
+  if (x === null || typeof x !== "object") return x;
+  if (Array.isArray(x)) {
+    for (let i = 0; i < x.length; i++) x[i] = restoreLeaves(x[i]);
+  } else {
+    const record = x as Record<string, unknown>;
+    if (Object.hasOwn(record, "$m"))
+      return Object.hasOwn(record, "$v")
+        ? BigInt(record.$v as string)
+        : new Date(record.milliseconds as number);
+    for (const key of Object.keys(record)) record[key] = restoreLeaves(record[key]);
+  }
+  return x;
+}
 function put(target: Record<string, unknown>, key: string, value: unknown) {
   if (key === "__proto__")
     Object.defineProperty(target, key, { value, enumerable: true, writable: true, configurable: true });
@@ -203,6 +237,13 @@ export function compactCodec(
         !plugin.create
       )
         fail("$", "expected one synchronous semantic plugin");
+      if (!config.plugins && plugin === DatePlugin) {
+        const milliseconds = dateMilliseconds(x);
+        output[m] = { type: "object", plugin: plugin.semantic };
+        check("milliseconds");
+        write(milliseconds, output, "milliseconds", depth + 1);
+        return;
+      }
       // Standard plugins emit named fields through the graph context. Defer
       // traversal until their final parent is available for array backpatching.
       const children = new Map<JSONYNode, unknown>();
@@ -249,19 +290,20 @@ export function compactCodec(
       if (meta.type === "object") {
         // The scan already checked every value and detached input containers.
         // A flat record without controls cannot carry anchors or references.
+        const fields = Object.keys(x);
         if (
           !has &&
           scalars &&
           !config.plugins &&
           d < 255 &&
-          Object.keys(x).every((k) => !reserved(k) && (x[k] === null || typeof x[k] !== "object"))
+          fields.every((k) => !reserved(k) && (x[k] === null || typeof x[k] !== "object"))
         ) {
           const slot: JSONYNode = { $m: { type: "null" }, $v: null };
           scalars.set(slot, x);
           return slot;
         }
         const node = { $m: meta } as unknown as JSONYNode;
-        for (const k of Object.keys(x))
+        for (const k of fields)
           if (k !== m) {
             check(k);
             let field = k;
@@ -307,9 +349,7 @@ export function compactCodec(
         if (
           !scalars ||
           Object.keys(meta).length !== 1 ||
-          (meta.type === "undefined"
-            ? payload !== null
-            : typeof payload !== "string" || !/^(0|-?[1-9][0-9]*)$/.test(payload))
+          (meta.type === "undefined" ? payload !== null : !decimal(payload))
         )
           fail("$", "invalid compact scalar");
         const node: JSONYNode = { $m: { type: "null" }, $v: null };
@@ -328,17 +368,25 @@ export function compactCodec(
   }
   function read(input: unknown, parsed: boolean): unknown {
     let enriched = false;
+    let leaves = parsed && !config.plugins && !attachment && !names && p === "$" && !restoringPlugin();
     const visited = parsed ? undefined : new Set<object>();
     function scan(x: unknown, d: number): unknown {
       if (d >= 512) fail("$", "depth limit");
-      if (d >= 256) enriched = true;
+      if (d >= 256) {
+        enriched = true;
+        leaves = false;
+      }
       if (x === null || typeof x === "string" || typeof x === "boolean") return x;
       if (typeof x === "number" && Number.isFinite(x)) return x;
       if (typeof x !== "object") fail("$", "invalid JSON");
       if (visited?.has(x)) fail("$", "repeated document container; use local references");
       visited?.add(x);
       if (parsed && Array.isArray(x)) {
-        for (let i = 0; i < x.length; i++) scan(x[i], d + 1);
+        for (let i = 0; i < x.length; i++) {
+          const item: unknown = x[i];
+          if (d < 255 && typeof item === "number" && Number.isFinite(item)) continue;
+          scan(item, d + 1);
+        }
         return x;
       }
       const out: Record<string, unknown> = parsed
@@ -349,18 +397,35 @@ export function compactCodec(
       for (const k of parsed ? Object.keys(x) : keys(x, "$")) {
         if (k === m) {
           enriched = true;
-          assertJSON((x as Record<string, unknown>)[k], "$", false);
+          const record = x as Record<string, unknown>;
+          if (leaves && simpleLeaf(record, record[k])) continue;
+          leaves = false;
+          const metadata = record[k];
+          // Parsed objects already have enumerable own data fields. For flat
+          // string/boolean metadata the values themselves prove JSON safety.
+          if (
+            !parsed ||
+            !isRecord(metadata) ||
+            !Object.keys(metadata).every(
+              (key) => typeof metadata[key] === "string" || typeof metadata[key] === "boolean",
+            )
+          )
+            assertJSON(metadata, "$", false);
           if (!parsed) put(out, k, (x as Record<string, unknown>)[k]);
           continue;
         }
         const child = scan((x as Record<string, unknown>)[k], d + 1);
         if (!parsed) put(out, k, child);
-        if (reserved(k)) enriched = true;
+        if (reserved(k)) {
+          enriched = true;
+          if (k !== "$v" || !Object.hasOwn(x, "$m")) leaves = false;
+        }
       }
       return parsed ? x : out;
     }
     const plain = scan(input, 0);
     if (!enriched) return plain;
+    if (leaves) return restoreLeaves(plain);
     const scalars = new Map<JSONYNode, unknown>(),
       aliases = new Map<JSONYNode, Map<string, string>>();
     const root = expand(plain, scalars, aliases);
@@ -370,7 +435,8 @@ export function compactCodec(
       attachment.defer(() => restoreDocument(root, config, scalars, aliases));
       return;
     }
-    return restoreDocument(root, config, scalars, aliases);
+    const index = parsed && !config.plugins && !attachment ? indexExpanded(root) : undefined;
+    return restoreDocument(root, config, scalars, aliases, index);
   }
   return Object.freeze({
     encode,

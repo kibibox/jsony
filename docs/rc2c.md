@@ -43,3 +43,36 @@ Reference and lazy rows time metadata only. Partial also times one explicit load
 For one 1 MiB Uint8Array the Base64 solution used 1,398,108 bytes and decoded in 2.316 ms. The external text document used 125 bytes plus 1,048,576 bytes stored separately and decoded eagerly in 0.615 ms. A reference read took 0.299 ms and fetched zero bytes. The known-schema native external reader took 0.295 ms for full retrieval. At 100 MiB eager retrieval took 12.944 ms and lazy handle construction took 0.327 ms. These memory-provider observations exclude network latency.
 
 With 100 independent 64 KiB arrays holding identical content, content addressing reduced stored bytes from 6,553,600 to 65,536 before document overhead. It still required 100 provider puts. A single 100 MiB SHA-256 calculation took 87.722 ms. Count hashing and verification when estimating savings.
+
+## Compact performance follow-up (1.0.1 baseline)
+
+This separate experiment compares commit `907343b` with the working tree on Apple M4 arm64, Node 26.14.0. Each number is the median of three process medians in milliseconds. Each process rotated the passing codecs for 21 samples after correctness checks and two warmups. Encode, decode and round trip were timed independently. The two JSONY builds produced identical compact text and decoded each other's output on all measured fixtures.
+
+| Input | Before round | After round | Speedup | Encode before → after | Decode before → after | Raw / gzip bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| Ordinary records | 0.5715 | 0.6097 | 0.94× | 0.3713 → 0.3761 | 0.1488 → 0.1492 | 44281 / 5109 |
+| Date | 6.6100 | 1.1849 | 5.58× | 0.8505 → 0.5762 | 5.7714 → 0.5878 | 122171 / 8445 |
+| BigInt | 4.8131 | 1.2415 | 3.88× | 0.6655 → 0.7347 | 4.0827 → 0.5639 | 105281 / 8498 |
+| Date + BigInt | 8.0714 | 1.5567 | 5.18× | 0.9661 → 0.7168 | 7.0965 → 0.8678 | 183171 / 12123 |
+| Mixed rich values | 3.1854 | 1.6817 | 1.89× | 0.6889 → 0.5377 | 2.6055 → 1.2440 | 59721 / 1682 |
+| Connected graph | 0.9036 | 0.4949 | 1.83× | 0.1697 → 0.1420 | 0.7362 → 0.3703 | 24372 / 784 |
+| Uint8Array 32 B | 0.0128 | 0.0082 | 1.56× | 0.0053 → 0.0038 | 0.0089 → 0.0057 | 278 / 194 |
+| Uint8Array 1 KiB | 0.0882 | 0.0565 | 1.56× | 0.0585 → 0.0334 | 0.0282 → 0.0239 | 3857 / 1658 |
+| Uint8Array 8 KiB | 0.7630 | 0.4693 | 1.63× | 0.5460 → 0.3018 | 0.2134 → 0.1710 | 29400 / 11505 |
+| Uint8Array 64 KiB | 6.0751 | 4.1461 | 1.47× | 4.7131 → 3.0041 | 1.3728 → 1.1699 | 234155 / 85629 |
+| Uint8Array 1 MiB | 145.8879 | 98.2933 | 1.48× | 111.6831 → 82.7164 | 37.4795 → 33.3121 | 3743887 / 1350983 |
+
+The first four rows use 1,000 records each. Mixed and connected use 100 each. One Date took 0.0097 → 0.0018 ms. With 1, 10 and 100 Date fields across 1,000 rows, round trips took 1.0497 → 0.4828, 1.0967 → 0.4957 and 1.5787 → 0.5627 ms. Sharing one Date across all rows took 4.4987 → 2.3868 ms. Eight BigInts spanning zero through 8,192 bits took 0.0522 → 0.0452 ms. Decimal conversion still dominates very large values.
+
+Ordinary records were slower in the short comparison. Three isolated 101-sample controls measured 0.4444 → 0.4479 ms, a 0.8% increase. In the short comparison native JSON encoded in 0.0378 ms, decoded in 0.1085 ms and round-tripped in 0.1437 ms. It loses types or rejects the other workloads. For Date, Date + BigInt and connected graphs the corresponding known-field, tuple and ID-table references took 0.7687, 0.2815 and 0.2187 ms. V8 took 0.3144, 0.3626 and 0.0522 ms. V8 failed the backing-buffer oracle for the binary and mixed fixtures.
+
+Typed arrays still require own-key inspection to reject custom properties, plus numeric JSON text. At 8 KiB the median observed heap change across encode, decode and round trip fell from 2.98 to 1.00 MiB. For Date records it rose from 4.22 to 4.76 MiB. These deltas include garbage collection and can be negative. The separate 10 MiB external memory-provider control stored 126 document bytes plus the payload. Median eager encode took 0.769 → 0.829 ms and decode took 0.471 → 0.423 ms over three samples.
+
+To repeat the comparison, save the baseline core dist directory outside the checkout before rebuilding. Point JSONY_BASELINE at that copy's index.js and run the following three times against the optimized build. The JSON output includes per-codec timings, sizes, memory observations and rejected candidates.
+
+```sh
+JSONY_BASELINE=/absolute/path/to/baseline/dist/index.js SAMPLES=21 \
+ONLY=rows,one,per1,per10,per100,dates,bigOnly,big,widths,sharedDate,mixed,connected,u32,u1024,bytes,u65536,u1048576 \
+LIBS=JSONY,Before,JSON,superjson,devalue,V8,schema,knownDate,graph,array,tagged \
+node scripts/equivalence.ts
+```

@@ -10,13 +10,27 @@ import type {
   JSONYReference,
   JSONYSystemPlugin,
 } from "../contracts/types.ts";
-import { assertJSON, fail, isRecord, keys, validateJSONY } from "../contracts/validate.ts";
+import {
+  assertJSON,
+  fail,
+  isRecord,
+  keys,
+  validateJSONY,
+  type indexExpanded,
+} from "../contracts/validate.ts";
 
 import { defaultJSONYPlugins, defaultSystemPlugins } from "../plugin/index.ts";
 
 // Synchronous extension re-entry can cross js4y calls; retain only active invocations.
 const activeExtensions = new Set<unknown>();
 const activeRestorations = new Set<JSONYNode>();
+/** @internal */
+export function restoringPlugin(): boolean {
+  return activeRestorations.size !== 0;
+}
+const standardBySemantic: Readonly<Record<string, JSONYSystemPlugin>> = Object.freeze(
+  Object.fromEntries(defaultSystemPlugins.filter((p) => p.semantic).map((p) => [p.semantic, p])),
+);
 
 /** Built-in numbers/primitives, explicit JSONYAware, plain graphs, then conversion plugins. */
 export function js4y(value: unknown, options: JSONYOptions = {}): JSONYNode {
@@ -167,11 +181,26 @@ export function restoreDocument(
   options: JSONYOptions,
   scalars?: Map<JSONYNode, unknown>,
   aliases?: Map<JSONYNode, Map<string, string>>,
+): unknown;
+/** @internal Compact parsing has already built and validated the node index. */
+export function restoreDocument(
+  input: JSONYNode,
+  options: JSONYOptions,
+  scalars: Map<JSONYNode, unknown>,
+  aliases: Map<JSONYNode, Map<string, string>>,
+  expanded: ReturnType<typeof indexExpanded> | undefined,
+): unknown;
+export function restoreDocument(
+  input: JSONYInput,
+  options: JSONYOptions,
+  scalars?: Map<JSONYNode, unknown>,
+  aliases?: Map<JSONYNode, Map<string, string>>,
+  expanded?: ReturnType<typeof indexExpanded>,
 ): unknown {
-  const root = normalizeJSONY(input);
+  const root = expanded ? (input as JSONYNode) : normalizeJSONY(input);
   const plugins = options.plugins ?? defaultSystemPlugins;
-  const ids = new Map<string, JSONYNode>();
-  const validated = new Set<JSONYNode>();
+  const ids = expanded?.anchors ?? new Map<string, JSONYNode>();
+  const validated = expanded?.nodes ?? new Set<JSONYNode>();
   const values = new Map<JSONYNode, object>();
   const creating = new Set<JSONYNode>();
   function index(node: JSONYNode): void {
@@ -209,9 +238,13 @@ export function restoreDocument(
     if (Object.hasOwn(node.$m, "plugin")) {
       if (typeof node.$m.plugin !== "string" || node.$m.type !== "object")
         fail("$", "invalid plugin identity");
-      const matches = plugins.filter((p) => p.semantic === node.$m.plugin);
-      if (matches.length !== 1 || !matches[0]?.create) fail("$", "missing or ambiguous restoration plugin");
-      plugin = matches[0];
+      if (plugins === defaultSystemPlugins) {
+        if (Object.hasOwn(standardBySemantic, node.$m.plugin)) plugin = standardBySemantic[node.$m.plugin];
+      } else {
+        const matches = plugins.filter((p) => p.semantic === node.$m.plugin);
+        if (matches.length === 1) plugin = matches[0];
+      }
+      if (!plugin?.create) fail("$", "missing or ambiguous restoration plugin");
     }
     if (plugin) {
       if (activeRestorations.has(node)) fail("$", "recursive restoration callback");
@@ -245,6 +278,23 @@ export function restoreDocument(
     if (node.$m.type === "object") {
       const result: Record<string, unknown> = {};
       values.set(node, result);
+      if (expanded) {
+        const names = aliases?.get(node);
+        for (const key of Object.keys(node)) {
+          if (key === "$m") continue;
+          const name = names?.get(key) ?? key;
+          const value = restore((node as Record<string, JSONYNode>)[key] as JSONYNode);
+          if (name in result)
+            Object.defineProperty(result, name, {
+              value,
+              enumerable: true,
+              writable: true,
+              configurable: true,
+            });
+          else result[name] = value;
+        }
+        return result;
+      }
       for (const [key, child] of Object.entries(node))
         if (key !== "$m")
           Object.defineProperty(result, aliases?.get(node)?.get(key) ?? key, {
@@ -257,6 +307,6 @@ export function restoreDocument(
     }
     return (node as JSONYPrimitive).$v;
   }
-  index(root);
+  if (!expanded) index(root);
   return restore(root);
 }

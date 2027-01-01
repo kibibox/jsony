@@ -1,6 +1,6 @@
 // FILE: packages/core/src/plugin/SharedArrayBuffer.ts
 import type { JSONYPlugin } from "../contracts/types.ts";
-import { encodeFields, fields, read } from "./support.ts";
+import { byteList, encodeFields, fields, read } from "./support.ts";
 export const SharedArrayBufferPlugin: JSONYPlugin = {
   name: "SharedArrayBuffer",
   semantic: "jsony:js:SharedArrayBuffer:1",
@@ -12,7 +12,7 @@ export const SharedArrayBufferPlugin: JSONYPlugin = {
     const v = value as SharedArrayBuffer;
     if (Reflect.ownKeys(v).length || Reflect.get(v, "growable") === true)
       throw new TypeError("SharedArrayBuffer custom or resizable storage unsupported");
-    return encodeFields("jsony:js:SharedArrayBuffer:1", { bytes: Array.from(new Uint8Array(v)) }, context);
+    return encodeFields("jsony:js:SharedArrayBuffer:1", { bytes: byteList(v) }, context);
   },
   create(node, context) {
     fields(node, ["bytes"]);

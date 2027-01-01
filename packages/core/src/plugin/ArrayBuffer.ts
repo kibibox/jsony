@@ -1,6 +1,6 @@
 // FILE: packages/core/src/plugin/ArrayBuffer.ts
 import type { JSONYPlugin } from "../contracts/types.ts";
-import { encodeFields, fields, read } from "./support.ts";
+import { byteList, encodeFields, fields, read } from "./support.ts";
 export const ArrayBufferPlugin: JSONYPlugin = {
   name: "ArrayBuffer",
   semantic: "jsony:js:ArrayBuffer:1",
@@ -12,7 +12,7 @@ export const ArrayBufferPlugin: JSONYPlugin = {
     const v = value as ArrayBuffer;
     if (Reflect.ownKeys(v).length || Reflect.get(v, "resizable") === true)
       throw new TypeError("ArrayBuffer custom or resizable storage unsupported");
-    return encodeFields("jsony:js:ArrayBuffer:1", { bytes: Array.from(new Uint8Array(v)) }, context);
+    return encodeFields("jsony:js:ArrayBuffer:1", { bytes: byteList(v) }, context);
   },
   create(node, context) {
     fields(node, ["bytes"]);

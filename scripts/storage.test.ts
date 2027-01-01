@@ -306,6 +306,9 @@ test("independent benchmark oracles reject value and topology mutations", () => 
   ] as const)
     check(x, dec(enc(x)));
   for (const [x, y] of [
+    [Object.assign(/test/g, { lastIndex: 2 }), /test/g],
+    [/test/i, /test/g],
+    [Array(2), Array(3)],
     [new Date(0), 0],
     [1n, 1],
     [{ a: undefined }, {}],

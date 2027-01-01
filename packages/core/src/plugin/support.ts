@@ -1,5 +1,26 @@
 // FILE: packages/core/src/plugin/support.ts
 import type { JSONYNode, JSONYDecodeContext, JSONYEncodeContext, JSONYObject } from "../contracts/types.ts";
+
+/** @internal */
+export function hasCustomKeys(view: ArrayBufferView): boolean {
+  const keys = Reflect.ownKeys(view);
+  // A genuine typed array always owns exactly one index per element.
+  // Read the intrinsic length so a shadowing property cannot hide extra keys.
+  if (ArrayBuffer.isView(view))
+    return keys.length !== Reflect.get(Object.getPrototypeOf(Uint8Array.prototype), "length", view);
+  // Proxies and prototype impostors must still go through the original checks.
+  return keys.some(
+    (k) => typeof k !== "string" || !/^(0|[1-9][0-9]*)$/.test(k) || Number(k) >= Reflect.get(view, "length"),
+  );
+}
+
+/** @internal */
+export function byteList(buffer: ArrayBufferLike): number[] {
+  const view = new Uint8Array(buffer);
+  const bytes = new Array<number>(view.length);
+  for (let i = 0; i < view.length; i++) bytes[i] = view[i] as number;
+  return bytes;
+}
 export function encodeFields(
   semantic: string,
   values: Record<string, unknown>,

@@ -1,4 +1,5 @@
 // FILE: website/src/build/build.ts
+import { benchmarkPage } from "./benchmarks.ts";
 import { build } from "esbuild";
 import fs from "node:fs";
 import path from "node:path";
@@ -30,7 +31,7 @@ export async function generate(base = basePath()) {
     write(f, data);
     assets[key] = base + f;
   }
-  for (const name of ["site", "lab", "storage"]) {
+  for (const name of ["site", "lab", "storage", "bench"]) {
     const result = await build({
       entryPoints: ["website/src/client/" + name + ".ts"],
       bundle: true,
@@ -76,8 +77,9 @@ export async function generate(base = basePath()) {
       site.slogan +
       "</text></g></svg>",
   );
+  const benchmarks = benchmarkPage(asset, assets);
   for (const r of routes) {
-    const { body, outline } = compose(r, base);
+    const { body, outline } = r.path === "benchmarks/" ? benchmarks : compose(r, base);
     pages.push({ r, body, outline });
     if (!r.file) continue;
     for (const e of inspect(body).entries)

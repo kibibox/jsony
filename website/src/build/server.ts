@@ -19,6 +19,7 @@ export async function serve(port = 0, base = basePath()) {
       ".js": "text/javascript",
       ".html": "text/html",
       ".svg": "image/svg+xml",
+      ".csv": "text/csv",
       ".json": "application/json",
       ".xml": "application/xml",
     };

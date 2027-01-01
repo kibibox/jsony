@@ -51,6 +51,20 @@ function anchor(value: unknown, path: string): void {
   if (typeof value !== "string" || value.trim().length === 0) fail(path, "expected a nonempty string anchor");
 }
 export function validateJSONY(value: unknown): asserts value is JSONYNode {
+  validateStructure(value);
+}
+
+// Internal compact parser only. The scan validated the metadata as JSON and
+// expansion built the node envelopes and dense child arrays. Apply the same
+// grammar and reference checks, indexing these nodes in the same traversal.
+/** @internal */
+export function indexExpanded(root: JSONYNode) {
+  const index = { nodes: new Set<JSONYNode>(), anchors: new Map<string, JSONYNode>() };
+  validateStructure(root, index);
+  return index;
+}
+
+function validateStructure(value: unknown, index?: ReturnType<typeof indexExpanded>) {
   const ids = new Set<string>();
   const refs: { anchor: string; path: string }[] = [];
   const active = new Set<object>();
@@ -59,10 +73,11 @@ export function validateJSONY(value: unknown): asserts value is JSONYNode {
     if (active.size >= 256) fail(path, "depth limit (256 nodes) exceeded");
     if (active.has(node)) fail(path, "cyclic document; encode identity with local references");
     active.add(node);
-    const fields = keys(node, path);
+    const fields = index ? Object.keys(node) : keys(node, path);
     const meta = node.$m;
     if (!isRecord(meta)) fail(path, "missing or malformed $m");
-    assertJSON(meta, `${path}.$m`, false);
+    if (!index) assertJSON(meta, `${path}.$m`, false);
+    else index.nodes.add(node as JSONYNode);
     const type = meta.type;
     if (
       typeof type !== "string" ||
@@ -76,6 +91,7 @@ export function validateJSONY(value: unknown): asserts value is JSONYNode {
       if (type !== "object" && type !== "array") fail(path, "id requires a container");
       if (ids.has(meta.id as string)) fail(path, "duplicate local id");
       ids.add(meta.id as string);
+      index?.anchors.set(meta.id as string, node as JSONYNode);
     }
     if (Object.hasOwn(meta, "local") && (type !== "reference" || meta.local !== true)) {
       fail(path, "local must be true on a reference");
@@ -100,7 +116,7 @@ export function validateJSONY(value: unknown): asserts value is JSONYNode {
     }
     if (type === "array") {
       if (!Array.isArray(node.$a)) fail(path, "array requires $a");
-      keys(node.$a, `${path}.$a`);
+      if (!index) keys(node.$a, `${path}.$a`);
       node.$a.forEach((child, index) => {
         visit(child, `${path}.$a[${index}]`);
       });

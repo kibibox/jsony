@@ -264,3 +264,88 @@ test("root document namespace preserves annotated operations and compact isolati
   }
   assert.deepEqual(y4js(d.enrich(date)), date);
 });
+
+test("Date and BigInt leaves preserve compact text, order, range and identity", () => {
+  const date = new Date(-42);
+  const text =
+    '[{"$m":{"type":"object","plugin":"jsony:js:Date:1"},"milliseconds":-42},{"$m":{"type":"bigint"},"$v":"9007199254740993"}]';
+  assert.equal(J.stringify([date, 9007199254740993n]), text);
+  assert.deepEqual(J.parse(text), [date, 9007199254740993n]);
+  const values = [0n, -1n, 2n ** 64n - 1n, -(2n ** 127n), 2n ** 1024n - 1n, 2n ** 8192n];
+  assert.deepEqual(J.parse(J.stringify(values)), values);
+  for (const ms of [-8640000000000000, 0, 8640000000000000]) {
+    const input = { ["__proto__"]: new Date(ms), value: -7n };
+    const output = J.parse(J.stringify(input));
+    assert.deepEqual(output, input);
+    assert.equal(Object.getPrototypeOf(output), Object.prototype);
+  }
+  const copy = J.parse(J.stringify([date, date])) as Date[];
+  assert.equal(copy[0], copy[1]);
+  assert.deepEqual(copy[0], date);
+  assert.throws(() => J.stringify(new Date(NaN)), /invalid Date/);
+  assert.throws(() => J.stringify(Object.assign(new Date(1), { extra: true })), /custom properties/);
+});
+
+test("compact parsing keeps the full grammar for ambiguous or malformed leaves", () => {
+  const date = { $m: { type: "object", plugin: "jsony:js:Date:1" }, milliseconds: 1 };
+  for (const invalid of [
+    { ...date, milliseconds: 1.1 },
+    { ...date, milliseconds: 8640000000000001 },
+    { ...date, extra: 1 },
+    { ...date, $m: { ...date.$m, local: true } },
+    { $m: { type: "bigint", id: "bad" }, $v: "1" },
+    { $m: { type: "bigint" }, $v: "+1" },
+    { $v: "3" },
+    { $m: { type: "object", plugin: "constructor" } },
+    { $m: { type: "reference", local: true }, $v: "missing" },
+    [1, 2].map(() => ({ $m: { type: "object", id: "same" } })),
+  ]) {
+    const wire = [date, invalid];
+    assert.throws(() => J.parse(JSON.stringify(wire)), TypeError);
+    assert.throws(() => J.decode(wire), TypeError);
+  }
+  assert.throws(() => J.parse('{"$m":{"type":"object","other":1e400}}'), /finite/);
+  assert.throws(
+    () => J.parse('{"$m":{"type":"object","plugin":"jsony:js:ArrayBuffer:1"},"bytes":[256]}'),
+    /bytes/,
+  );
+  assert.throws(() => J.create({ plugins: [] }).parse(JSON.stringify(date)), /restoration plugin/);
+  const custom = J.create({
+    plugins: [
+      {
+        name: "replacement",
+        semantic: "jsony:js:Date:1",
+        accepts: (x) => x instanceof Date,
+        toJSONY: () => ({ $m: { type: "object", plugin: "jsony:js:Date:1" } }),
+        create: () => new Date(99),
+      },
+    ],
+  });
+  assert.deepEqual(custom.parse(JSON.stringify(date)), new Date(99));
+  assert.deepEqual(custom.parse(custom.stringify(new Date(1))), new Date(99));
+});
+
+test("compact backing snapshots isolate source bytes and preserve partial view topology", () => {
+  const full = J.create({ views: "full" });
+  for (const buffer of [new ArrayBuffer(16), new SharedArrayBuffer(16)]) {
+    const bytes = new Uint8Array(buffer);
+    bytes.set([9, 8, 7, 6, 5, 4]);
+    const words = new Uint16Array(buffer, 2, 2);
+    const view = new DataView(buffer, 1, 4);
+    assert.throws(() => J.stringify(words), /partial view/);
+    const input = { words, view, bytes, again: words };
+    const wire = full.encode(input);
+    bytes.fill(0);
+    const result = full.parse(JSON.stringify(wire)) as typeof input;
+    assert.equal(result.words, result.again);
+    assert.equal(result.words.buffer, result.view.buffer);
+    assert.equal(result.bytes.buffer, result.view.buffer);
+    assert.notEqual(result.bytes.buffer, buffer);
+    assert.equal(result.bytes.buffer.constructor, buffer.constructor);
+    assert.deepEqual(
+      [result.words.byteOffset, result.words.length, result.view.byteOffset, result.view.byteLength],
+      [2, 2, 1, 4],
+    );
+    assert.deepEqual([...result.bytes.slice(0, 6)], [9, 8, 7, 6, 5, 4]);
+  }
+});

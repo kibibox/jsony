@@ -1,4 +1,5 @@
 // FILE: website/tests/run.ts
+import { type Campaign, number, pass } from "../src/client/campaign.ts";
 import fs from "node:fs";
 import os from "node:os";
 import assert from "node:assert/strict";
@@ -114,20 +115,31 @@ try {
       );
     try {
       await goto("");
-      const play = '.pronunciation button';
+      const play = ".pronunciation button";
       assert(!requests.some((url) => url.endsWith(".mp3")));
-      assert.equal(await page.$eval(play, (el) => el.getAttribute("aria-label")), "Listen to JSONY pronunciation");
+      assert.equal(
+        await page.$eval(play, (el) => el.getAttribute("aria-label")),
+        "Listen to JSONY pronunciation",
+      );
       await page.focus(play);
       await page.keyboard.press("Enter");
       await page.waitForSelector('.pronunciation button[aria-label^="Stop"]');
-      await page.waitForFunction(() => document.querySelector(".pronunciation button")?.textContent === "Stop");
+      await page.waitForFunction(
+        () => document.querySelector(".pronunciation button")?.textContent === "Stop",
+      );
       await page.keyboard.press("Space");
       assert.equal(await text(play), "Listen");
       await page.click(play);
-      await page.waitForFunction(() => document.querySelector(".pronunciation button")?.textContent === "Stop");
-      await page.waitForFunction(() => document.querySelector(".pronunciation button")?.textContent === "Listen");
+      await page.waitForFunction(
+        () => document.querySelector(".pronunciation button")?.textContent === "Stop",
+      );
+      await page.waitForFunction(
+        () => document.querySelector(".pronunciation button")?.textContent === "Listen",
+      );
       await page.evaluate(() => {
-        HTMLMediaElement.prototype.play = async () => { throw new Error("Playback denied"); };
+        HTMLMediaElement.prototype.play = async () => {
+          throw new Error("Playback denied");
+        };
       });
       await page.click(play);
       await page.waitForSelector(".pronunciation [role=status]:not(:empty)");
@@ -178,6 +190,64 @@ try {
             await shot((path.split("/").filter(Boolean).join("-") || "home") + "-" + width);
         }
         result.viewports.push(width);
+      }
+      const snapshot: Campaign = JSON.parse(read("website/src/content/benchmarks.json"));
+      for (const [width, theme] of [
+        [390, "dark"],
+        [1280, "light"],
+      ] as const) {
+        await view(width, 850);
+        await goto("benchmarks/");
+        await page.waitForSelector("#family:enabled");
+        await page.select("#theme", theme);
+        assert.equal(await page.$eval("html", (el) => el.dataset.theme), theme);
+        for (const [category, name] of [
+          ["A", "rows"],
+          ["B", "big"],
+          ["C", "connected"],
+          ["D", "bytes"],
+          ["E", "equal"],
+          ["F", "rows"],
+        ] as const) {
+          await page.select("#family", category);
+          await page.select("#fixture", name);
+          for (const metric of ["encode", "decode", "round", "bytes", "gzip", "brotli"] as const) {
+            await page.select("#metric", metric);
+            const expected = snapshot.results.filter(
+              (r) => r.category === category && r.name === name && pass(r),
+            );
+            const bars = await page.$$eval(".reading", (els) =>
+              els.map((el) => ({
+                id: (el as HTMLElement).dataset.lib,
+                value: el.querySelector("progress")!.value,
+                text: el.querySelector("b")!.textContent,
+                ratio: el.querySelector("span")!.textContent,
+              })),
+            );
+            assert.equal(bars.length, expected.length);
+            for (const r of expected) {
+              const bar = bars.find((b) => b.id === r.lib)!;
+              assert.equal(bar.value, r[metric]);
+              assert.equal(
+                bar.text,
+                number(r[metric]!) + (["encode", "decode", "round"].includes(metric) ? " ms" : " B"),
+              );
+              assert.equal(
+                bar.ratio,
+                ["partial", "reference", "lazy"].includes(r.lib)
+                  ? ""
+                  : (bar.value / bars[0]!.value).toFixed(2) + "×",
+              );
+            }
+          }
+          await noOverflow();
+        }
+        await page.select("#family", "B");
+        await page.select("#fixture", "one");
+        assert.match(await text(".excluded"), /Native JSON .*Lossy/);
+        assert.match(await text("#fidelity + p + .scroll"), /Shared backing/);
+        await page.select("#metric", "round");
+        await shot("comparison-" + theme);
       }
       await view(390, 844);
       await goto("docs/");
