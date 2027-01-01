@@ -1,6 +1,9 @@
 <!-- FILE: packages/cbor/README.md -->
 # JSONY CBOR
 
+[![npm version](https://img.shields.io/npm/v/@kibibox/jsony-cbor.svg)](https://www.npmjs.com/package/@kibibox/jsony-cbor)
+[![Verify JSONY](https://github.com/kibibox/jsony/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/kibibox/jsony/actions/workflows/check.yml)
+
 Pronounced **JAY-suh-nee** · [Listen to JSONY](https://github.com/kibibox/jsony/blob/main/docs/sound/JSONY.mp3)
 
 **From memory to JSON and back.**
