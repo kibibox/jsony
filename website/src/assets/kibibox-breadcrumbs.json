@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "urn:uuid:ef1f88cd-da02-455d-9e12-b6ab532c12ea",
+  "metadata": {
+    "description": "JSONY static site website/src/assets files."
+  },
+  "parent": {
+    "id": "urn:uuid:4894dbae-f572-4627-a6df-ed3581bd8f36"
+  },
+  "children": {
+    "mark.svg": {
+      "id": "urn:uuid:9f049abd-9fd7-4f5f-956d-51a0cfe52250",
+      "kind": "file"
+    }
+  }
+}

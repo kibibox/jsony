@@ -1,0 +1,655 @@
+{
+  "version": 1,
+  "id": "urn:uuid:63c820ea-5b42-8a33-a291-561562237deb",
+  "parent": {
+    "id": "urn:uuid:4b4cb0c9-6f40-8484-adbe-197adc85d187"
+  },
+  "metadata": {
+    "description": "JSONY · Src · Plugin provides AggregateErrorPlugin, ArrayBufferPlugin.",
+    "entry": {
+      "$ref": "repo:///packages/core/src/plugin/index.ts"
+    },
+    "languages": ["TypeScript"],
+    "role": "implementation",
+    "title": "JSONY · Src · Plugin"
+  },
+  "children": {
+    "AggregateError.test.unit.ts": {
+      "id": "urn:uuid:c6d98b5e-23af-4c08-96a1-1d7d4a24528b",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks AggregateError: wire restoration exact constructor and representation."
+      }
+    },
+    "AggregateError.ts": {
+      "id": "urn:uuid:ebfef67a-de01-4a81-9dcd-c63ef7347770",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports AggregateErrorPlugin."
+      }
+    },
+    "ArrayBuffer.test.unit.ts": {
+      "id": "urn:uuid:1a885d87-9370-4a9d-87eb-47aba10eab00",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks ArrayBuffer: wire restoration exact constructor and representation."
+      }
+    },
+    "ArrayBuffer.ts": {
+      "id": "urn:uuid:c1731216-a0f7-4727-bad7-c9ab570b36ee",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports ArrayBufferPlugin."
+      }
+    },
+    "BigInt64Array.test.unit.ts": {
+      "id": "urn:uuid:47185dd7-269d-4bf8-9b83-fc5ad941d7d3",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks BigInt64Array: wire restoration exact constructor and representation."
+      }
+    },
+    "BigInt64Array.ts": {
+      "id": "urn:uuid:6ccfc623-1f27-491b-a665-3afb686f9976",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports BigInt64ArrayPlugin."
+      }
+    },
+    "BigUint64Array.test.unit.ts": {
+      "id": "urn:uuid:9d67110d-49f4-4515-8c55-6bfd6a923bf3",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks BigUint64Array: wire restoration exact constructor and representation."
+      }
+    },
+    "BigUint64Array.ts": {
+      "id": "urn:uuid:b2eaba9e-1614-4f6a-8714-e2d5e7fa29ac",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports BigUint64ArrayPlugin."
+      }
+    },
+    "Blob.test.unit.ts": {
+      "id": "urn:uuid:b6fa1f73-1212-4217-84c8-a7089e514343",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks [adversarial] Blob arrayBuffer failure identity."
+      }
+    },
+    "Blob.ts": {
+      "id": "urn:uuid:7ea47f4e-3a4a-4874-82b9-5d6456420157",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports BlobPlugin."
+      }
+    },
+    "Buffer.test.unit.ts": {
+      "id": "urn:uuid:2cc82ca3-d1a8-4d35-9c13-ec2a9f3ed705",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Buffer pool unrelated bytes never leak."
+      }
+    },
+    "Buffer.ts": {
+      "id": "urn:uuid:b25f5998-086c-46f5-9dde-bbef203d3efc",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports BufferPlugin."
+      }
+    },
+    "CryptoKey.test.unit.ts": {
+      "id": "urn:uuid:d87ee5f8-fe71-4dba-8e74-e9a50a441eaa",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks [adversarial] CryptoKey private EC scalar is absent from description."
+      }
+    },
+    "CryptoKey.ts": {
+      "id": "urn:uuid:fc77e048-e620-4e2e-9fd8-2f3cd2114b0c",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports CryptoKeyPlugin."
+      }
+    },
+    "DataView.test.unit.ts": {
+      "id": "urn:uuid:6014d329-1b7b-4039-a57f-9d3cfea5a8ae",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks DataView: wire restoration exact constructor and representation."
+      }
+    },
+    "DataView.ts": {
+      "id": "urn:uuid:208e60ec-efb6-4fc0-942f-52baaa5f7200",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports DataViewPlugin."
+      }
+    },
+    "Date.test.unit.ts": {
+      "id": "urn:uuid:0a5041e8-4ee6-4f9e-af5e-37cc56da29bc",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Date: wire restoration exact constructor and representation."
+      }
+    },
+    "Date.ts": {
+      "id": "urn:uuid:d49b303a-35a9-4ac5-a60a-6ebaa7262446",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports DatePlugin."
+      }
+    },
+    "Error.test.unit.ts": {
+      "id": "urn:uuid:3592a1ca-4eb7-4ed2-a3e9-47f3583b2f8b",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Error: wire restoration exact constructor and representation."
+      }
+    },
+    "Error.ts": {
+      "id": "urn:uuid:a76731c6-4fd3-407e-814b-98aed19ae6f3",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports ErrorPlugin."
+      }
+    },
+    "EvalError.test.unit.ts": {
+      "id": "urn:uuid:3be9207d-2b3e-49e1-bae9-df9983f3131e",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks EvalError: wire restoration exact constructor and representation."
+      }
+    },
+    "EvalError.ts": {
+      "id": "urn:uuid:59a42217-5e39-4076-96df-e4448684c00e",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports EvalErrorPlugin."
+      }
+    },
+    "File.test.unit.ts": {
+      "id": "urn:uuid:7f6c0c9b-07c2-4689-b39e-891be0725921",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks File and Blob acceptance never overlaps."
+      }
+    },
+    "File.ts": {
+      "id": "urn:uuid:61d15e32-7e50-442a-8738-c4751b265311",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports FilePlugin."
+      }
+    },
+    "Float32Array.test.unit.ts": {
+      "id": "urn:uuid:0f31133c-d368-4316-a13c-063466d782ab",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Float32Array: wire restoration exact constructor and representation."
+      }
+    },
+    "Float32Array.ts": {
+      "id": "urn:uuid:a3f2f752-dd15-4f0b-bd4e-a5b5f6a6a5d2",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Float32ArrayPlugin."
+      }
+    },
+    "Float64Array.test.unit.ts": {
+      "id": "urn:uuid:a1e070fc-66c3-4d6c-84b7-a2e29fcd05a5",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Float64Array: wire restoration exact constructor and representation."
+      }
+    },
+    "Float64Array.ts": {
+      "id": "urn:uuid:f0130373-c69f-437d-8735-7c934dbb8ea7",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Float64ArrayPlugin."
+      }
+    },
+    "Int16Array.test.unit.ts": {
+      "id": "urn:uuid:0dae7ba1-f93b-4654-ada6-ce8ae9f466d8",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Int16Array: wire restoration exact constructor and representation."
+      }
+    },
+    "Int16Array.ts": {
+      "id": "urn:uuid:8463a8ac-ff30-428b-8394-d8941c585254",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Int16ArrayPlugin."
+      }
+    },
+    "Int32Array.test.unit.ts": {
+      "id": "urn:uuid:60f2dfdc-760c-44b9-a415-0eb93fed548e",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Int32Array: wire restoration exact constructor and representation."
+      }
+    },
+    "Int32Array.ts": {
+      "id": "urn:uuid:8a9e792e-a233-4a07-a1f5-3fd633c55c2b",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Int32ArrayPlugin."
+      }
+    },
+    "Int8Array.test.unit.ts": {
+      "id": "urn:uuid:43d4d493-68c5-4e38-ab0a-e2acb7e47701",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Int8Array: wire restoration exact constructor and representation."
+      }
+    },
+    "Int8Array.ts": {
+      "id": "urn:uuid:4cb02fef-9b97-475d-8f89-0d8b5a09d86a",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Int8ArrayPlugin."
+      }
+    },
+    "Map.test.unit.ts": {
+      "id": "urn:uuid:43fd6104-543d-4a46-8d48-0469456eab79",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Map: wire restoration exact constructor and representation."
+      }
+    },
+    "Map.ts": {
+      "id": "urn:uuid:cb4bdc9a-0e77-48da-9125-3d711f8cc149",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports MapPlugin."
+      }
+    },
+    "Promise.test.unit.ts": {
+      "id": "urn:uuid:8ad07e65-90f1-423f-b560-0588b8d6117f",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Promise stays pending until deterministic gate."
+      }
+    },
+    "Promise.ts": {
+      "id": "urn:uuid:fbe8f4d5-b833-4b21-9b49-f77d2854355b",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports PromisePlugin."
+      }
+    },
+    "RangeError.test.unit.ts": {
+      "id": "urn:uuid:a55d217b-6969-462a-812a-783c9800b3a2",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks RangeError: wire restoration exact constructor and representation."
+      }
+    },
+    "RangeError.ts": {
+      "id": "urn:uuid:be152a11-93e8-4b02-a546-0bdbc5f86016",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports RangeErrorPlugin."
+      }
+    },
+    "ReadableStream.test.unit.ts": {
+      "id": "urn:uuid:a83c9464-5575-47a1-849b-1b6a634bf132",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks ReadableStream empty closed snapshot."
+      }
+    },
+    "ReadableStream.ts": {
+      "id": "urn:uuid:de1ad025-ec50-4915-a240-cda9ef9185f9",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports ReadableStreamPlugin."
+      }
+    },
+    "ReferenceError.test.unit.ts": {
+      "id": "urn:uuid:4f95a7f4-5bba-4122-8e59-8f1ccde0163c",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks ReferenceError: wire restoration exact constructor and representation."
+      }
+    },
+    "ReferenceError.ts": {
+      "id": "urn:uuid:69f961ce-45bb-4bf9-84ae-181f5261640c",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports ReferenceErrorPlugin."
+      }
+    },
+    "RegExp.test.unit.ts": {
+      "id": "urn:uuid:95c1342e-8f90-4f61-9de8-05d084a39b82",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks RegExp: wire restoration exact constructor and representation."
+      }
+    },
+    "RegExp.ts": {
+      "id": "urn:uuid:f835318c-36ca-4d3a-b808-5ab49f392ca1",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports RegExpPlugin."
+      }
+    },
+    "Request.test.unit.ts": {
+      "id": "urn:uuid:f30e1d27-7b60-4286-873e-52f3db9166b8",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Request clone leaves original body unread."
+      }
+    },
+    "Request.ts": {
+      "id": "urn:uuid:74571a8c-f20c-4e1f-b9bc-80e00a870737",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports RequestPlugin."
+      }
+    },
+    "Response.test.unit.ts": {
+      "id": "urn:uuid:962fb0c3-0fd8-4d68-87a4-8736a50b0b92",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Response clone leaves original body unread."
+      }
+    },
+    "Response.ts": {
+      "id": "urn:uuid:0068bebf-50e2-4ac6-9718-c8d89214934f",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports ResponsePlugin."
+      }
+    },
+    "Set.test.unit.ts": {
+      "id": "urn:uuid:321d9301-8424-4b47-824b-41f5d12a81d8",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Set: wire restoration exact constructor and representation."
+      }
+    },
+    "Set.ts": {
+      "id": "urn:uuid:f5a704d3-a1e0-4d20-9f7d-e5fd10f909b1",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports SetPlugin."
+      }
+    },
+    "SharedArrayBuffer.test.unit.ts": {
+      "id": "urn:uuid:32295ceb-2ebf-4fe6-be80-a0d817a19524",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks SharedArrayBuffer: wire restoration exact constructor and representation."
+      }
+    },
+    "SharedArrayBuffer.ts": {
+      "id": "urn:uuid:15628a84-5bf1-4913-80b8-62fe406bdf35",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports SharedArrayBufferPlugin."
+      }
+    },
+    "SyntaxError.test.unit.ts": {
+      "id": "urn:uuid:6e5586a3-a883-471e-b491-28487bb618db",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks SyntaxError: wire restoration exact constructor and representation."
+      }
+    },
+    "SyntaxError.ts": {
+      "id": "urn:uuid:0827013c-839e-4a64-b75f-ada702b2321d",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports SyntaxErrorPlugin."
+      }
+    },
+    "TransformStream.test.unit.ts": {
+      "id": "urn:uuid:32a0d86f-5070-464e-9ece-432dbd50db6b",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks TransformStream recognized precisely."
+      }
+    },
+    "TransformStream.ts": {
+      "id": "urn:uuid:c224e8f3-f5a0-4866-8411-7d0a8b6de201",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports TransformStreamPlugin."
+      }
+    },
+    "TypeError.test.unit.ts": {
+      "id": "urn:uuid:0a7c2c1d-c993-4b9f-8db0-f573d893c59e",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks TypeError: wire restoration exact constructor and representation."
+      }
+    },
+    "TypeError.ts": {
+      "id": "urn:uuid:db7e4db5-6865-429e-9711-8094fb9ae7a9",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports TypeErrorPlugin."
+      }
+    },
+    "URIError.test.unit.ts": {
+      "id": "urn:uuid:50ee91e7-5a16-4aff-a1df-4f0be8d1c11e",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks URIError: wire restoration exact constructor and representation."
+      }
+    },
+    "URIError.ts": {
+      "id": "urn:uuid:8c4767ba-7656-493b-a2cf-284a9cdd93e7",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports URIErrorPlugin."
+      }
+    },
+    "URL.test.unit.ts": {
+      "id": "urn:uuid:28823643-ca00-465b-82c0-8d73677a3a1a",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks URL: wire restoration exact constructor and representation."
+      }
+    },
+    "URL.ts": {
+      "id": "urn:uuid:5b4b0566-3e90-4136-a6ae-4a5340328d90",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports URLPlugin."
+      }
+    },
+    "URLSearchParams.test.unit.ts": {
+      "id": "urn:uuid:e521ca39-e2a3-4d5a-b411-4539241270c3",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks URLSearchParams: wire restoration exact constructor and representation."
+      }
+    },
+    "URLSearchParams.ts": {
+      "id": "urn:uuid:6913f50d-3e8a-4bcb-b00b-ca7dd57ffbd6",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports URLSearchParamsPlugin."
+      }
+    },
+    "Uint16Array.test.unit.ts": {
+      "id": "urn:uuid:d4a35138-7125-499d-b703-4ff091008a73",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Uint16Array: wire restoration exact constructor and representation."
+      }
+    },
+    "Uint16Array.ts": {
+      "id": "urn:uuid:827237a1-7f56-4d0e-a9d2-6bac380132c2",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Uint16ArrayPlugin."
+      }
+    },
+    "Uint32Array.test.unit.ts": {
+      "id": "urn:uuid:f2111a43-6c6f-445c-8fea-ab214ec72225",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Uint32Array: wire restoration exact constructor and representation."
+      }
+    },
+    "Uint32Array.ts": {
+      "id": "urn:uuid:b8a3dd97-cbdc-4c6f-b242-721408fa53bc",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Uint32ArrayPlugin."
+      }
+    },
+    "Uint8Array.test.unit.ts": {
+      "id": "urn:uuid:f968a576-e776-4778-bae6-6d419989a9bc",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Uint8Array: wire restoration exact constructor and representation."
+      }
+    },
+    "Uint8Array.ts": {
+      "id": "urn:uuid:daa66996-27cc-415a-ad2b-67fae43906aa",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Uint8ArrayPlugin."
+      }
+    },
+    "Uint8ClampedArray.test.unit.ts": {
+      "id": "urn:uuid:5a92dd5c-8985-4499-bb40-23321ad0574c",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks Uint8ClampedArray: wire restoration exact constructor and representation."
+      }
+    },
+    "Uint8ClampedArray.ts": {
+      "id": "urn:uuid:367bf201-b651-47f3-b0d2-060d9a9f9866",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports Uint8ClampedArrayPlugin."
+      }
+    },
+    "WeakMap.test.unit.ts": {
+      "id": "urn:uuid:8dc7cf56-a4cf-44c6-a797-25b8fd5e8e42",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks WeakMap recognized precisely."
+      }
+    },
+    "WeakMap.ts": {
+      "id": "urn:uuid:8d70d84c-0344-4205-8535-e18881d5d815",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports WeakMapPlugin."
+      }
+    },
+    "WeakSet.test.unit.ts": {
+      "id": "urn:uuid:ed8b66e2-294f-4aee-ae7d-85e3e2ff6a88",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks WeakSet recognized precisely."
+      }
+    },
+    "WeakSet.ts": {
+      "id": "urn:uuid:8a4a2981-4632-4ab6-a983-20077fdc6bc4",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports WeakSetPlugin."
+      }
+    },
+    "WebAssemblyInstance.test.unit.ts": {
+      "id": "urn:uuid:2d5479aa-68c9-493c-bb52-204733f347bd",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks WebAssemblyInstance recognized precisely."
+      }
+    },
+    "WebAssemblyInstance.ts": {
+      "id": "urn:uuid:4b136570-f66d-439e-840f-049c44c9babb",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports WebAssemblyInstancePlugin."
+      }
+    },
+    "WebAssemblyMemory.test.unit.ts": {
+      "id": "urn:uuid:aa47e453-4f64-427f-b2ac-7f8298f0da27",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks WebAssembly Memory growth snapshot does not imply live memory."
+      }
+    },
+    "WebAssemblyMemory.ts": {
+      "id": "urn:uuid:7b78bf31-3a7b-449d-beb6-9b1c3696eb67",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports WebAssemblyMemoryPlugin."
+      }
+    },
+    "WebAssemblyModule.test.unit.ts": {
+      "id": "urn:uuid:123d5d13-de6c-4388-9ed9-f91a1663baef",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks WebAssemblyModule recognized precisely."
+      }
+    },
+    "WebAssemblyModule.ts": {
+      "id": "urn:uuid:998abe35-a8e3-41c6-902c-d07ac7a66a03",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports WebAssemblyModulePlugin."
+      }
+    },
+    "WritableStream.test.unit.ts": {
+      "id": "urn:uuid:c08130ba-f7bf-4b04-b632-a2c98bdaf981",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks WritableStream recognized precisely."
+      }
+    },
+    "WritableStream.ts": {
+      "id": "urn:uuid:fb674466-e818-45cd-a40e-cad5e9a6df20",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports WritableStreamPlugin."
+      }
+    },
+    "directory.ts": {
+      "id": "urn:uuid:0b21a2b8-c613-4d36-b629-671400bc79b4",
+      "kind": "file",
+      "metadata": {
+        "description": "Describes local entry points."
+      }
+    },
+    "index.test.unit.ts": {
+      "id": "urn:uuid:80849adb-7e05-4f60-acf4-391b91e556fc",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks standard plugin order is an explicit compatibility contract."
+      }
+    },
+    "index.ts": {
+      "id": "urn:uuid:7840b300-48f0-4158-bccb-3a113123e51c",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports defaultJSONYPlugins, defaultSystemPlugins."
+      }
+    },
+    "support.test.unit.ts": {
+      "id": "urn:uuid:183604df-c78b-44ee-8417-3e857525e09c",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks plugin field helper requires explicit graph context."
+      }
+    },
+    "support.ts": {
+      "id": "urn:uuid:c4353054-ae13-4d2c-bfe7-f1287286f57d",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports encodeFields, fields, read."
+      }
+    }
+  }
+}

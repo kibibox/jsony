@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "urn:uuid:eeb9c0df-b64b-4ba9-b21d-b2a64b027d7b",
+  "parent": {
+    "id": "urn:uuid:879b73d6-1a0f-4d83-8e2c-9f44d5837c1f"
+  },
+  "metadata": {
+    "description": "Runnable native entry examples."
+  },
+  "children": {
+    "customer.ts": {
+      "id": "urn:uuid:057a7014-4661-4e83-9182-8eaa0b5a65f4",
+      "kind": "file"
+    },
+    "run.ts": {
+      "id": "urn:uuid:cef3b653-0c12-414e-9bcd-98a08484e4f5",
+      "kind": "file"
+    },
+    "storage.ts": {
+      "id": "urn:uuid:462a9a08-dd1f-4f4e-8966-fbb0dd61ca0c",
+      "kind": "file"
+    },
+    "playground.ts": {
+      "id": "urn:uuid:4eaa7765-8d1e-48b8-939d-24bd30175d7c",
+      "kind": "file"
+    },
+    "dictionaries.ts": {
+      "id": "urn:uuid:85999387-cd19-4373-ad96-d92e50174343",
+      "kind": "file"
+    }
+  }
+}

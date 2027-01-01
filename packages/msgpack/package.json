@@ -1,0 +1,53 @@
+{
+  "name": "@kibibox/jsony-msgpack",
+  "version": "1.0.1",
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc --ignoreConfig --strict --noEmit --target es2024 --module nodenext --types node --allowImportingTsExtensions --skipLibCheck index.test.unit.ts",
+    "test:unit": "node --import tsx --test index.test.unit.ts"
+  },
+  "dependencies": {
+    "@kibibox/jsony": "1.0.1",
+    "msgpackr": "2.1.5"
+  },
+  "sideEffects": false,
+  "description": "MessagePack transport adapter for JSONY.",
+  "keywords": [
+    "jsony",
+    "msgpack",
+    "serialization",
+    "typescript"
+  ],
+  "homepage": "https://github.com/kibibox/jsony#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kibibox/jsony.git",
+    "directory": "packages/msgpack"
+  },
+  "bugs": {
+    "url": "https://github.com/kibibox/jsony/issues"
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "author": {
+    "name": "Fedor Ilinykh"
+  }
+}

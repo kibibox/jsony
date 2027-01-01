@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "urn:uuid:8403203a-088c-49b2-a3bf-a4bbf5730503",
+  "metadata": {
+    "description": "JSONY static site website/src/content files."
+  },
+  "parent": {
+    "id": "urn:uuid:4894dbae-f572-4627-a6df-ed3581bd8f36"
+  },
+  "children": {
+    "faq.md": {
+      "id": "urn:uuid:23f04e21-8e59-4ab5-8018-5dea4e843249",
+      "kind": "file"
+    },
+    "graphs.md": {
+      "id": "urn:uuid:54e1b77a-cf13-4713-a9b1-95e6ca6052a7",
+      "kind": "file"
+    },
+    "intro.md": {
+      "id": "urn:uuid:9de0322d-d595-4a4e-89df-77f924324eaf",
+      "kind": "file"
+    }
+  }
+}

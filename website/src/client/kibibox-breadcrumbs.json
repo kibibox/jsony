@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "urn:uuid:b57c0316-5170-4929-9c3e-21433866afe8",
+  "metadata": {
+    "description": "JSONY static site website/src/client files."
+  },
+  "parent": {
+    "id": "urn:uuid:4894dbae-f572-4627-a6df-ed3581bd8f36"
+  },
+  "children": {
+    "lab.ts": {
+      "id": "urn:uuid:81440b12-8cc2-4890-952f-34c383e9b12d",
+      "kind": "file"
+    },
+    "site.ts": {
+      "id": "urn:uuid:8cb51489-b7eb-4eb6-8fa4-a277025acb43",
+      "kind": "file"
+    },
+    "storage.ts": {
+      "id": "urn:uuid:40d92125-0ee5-4e33-830d-592643bd7817",
+      "kind": "file"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "urn:uuid:879b73d6-1a0f-4d83-8e2c-9f44d5837c1f",
+  "metadata": {
+    "description": "JSONY packages, documentation and development tools."
+  },
+  "children": {
+    ".gitignore": {
+      "id": "urn:uuid:aeadd6ed-d28c-41c8-8281-c2717b7f6e4c",
+      "kind": "file"
+    },
+    "AGENTS.md": {
+      "id": "urn:uuid:73a0faaf-9cdf-4a13-8a90-cdbfc43799cf",
+      "kind": "file"
+    },
+    "CLAUDE.md": {
+      "id": "urn:uuid:ee68abbd-cc99-4c26-8d11-eee0dc99f6d9",
+      "kind": "file"
+    },
+    "CONTRIBUTING.md": {
+      "id": "urn:uuid:d497a256-e6a9-4233-86ec-8574b7692373",
+      "kind": "file"
+    },
+    "README.md": {
+      "id": "urn:uuid:5dfc0fc0-6970-4a97-8338-a5600317cde4",
+      "kind": "file"
+    },
+    "SECURITY.md": {
+      "id": "urn:uuid:db909127-24ea-4477-856c-98350a66f0dd",
+      "kind": "file"
+    },
+    "biome.json": {
+      "id": "urn:uuid:f33080b5-8805-4946-8d24-4498f4c55df7",
+      "kind": "file"
+    },
+    "package-lock.json": {
+      "id": "urn:uuid:7cc2ec92-bcf3-47ff-8f04-cdc1063d96c3",
+      "kind": "file"
+    },
+    "package.json": {
+      "id": "urn:uuid:7b731cc1-3262-4301-84a8-8062c19d0166",
+      "kind": "file"
+    },
+    "packages": {
+      "id": "urn:uuid:46a82493-239a-4efa-810e-0ccaf3040533",
+      "kind": "directory"
+    },
+    "scripts": {
+      "id": "urn:uuid:7d358158-17a1-4aa8-8cbb-08249d494511",
+      "kind": "directory"
+    },
+    "tsconfig.base.json": {
+      "id": "urn:uuid:05fcba4c-6f95-4d27-8364-e68aaf3ae3f0",
+      "kind": "file"
+    },
+    "tsconfig.json": {
+      "id": "urn:uuid:d8e4f709-555b-4ff3-8617-6f494f892f85",
+      "kind": "file"
+    },
+    "tsconfig.tests.json": {
+      "id": "urn:uuid:d0178eb3-315c-4d1d-8a66-24da27693fcc",
+      "kind": "file"
+    },
+    "CHANGELOG.md": {
+      "id": "urn:uuid:a8165d31-0fa9-4d9f-8a2f-af51f06365f3",
+      "kind": "file"
+    },
+    "llms.txt": {
+      "id": "urn:uuid:06f8cde5-98fd-4b73-94e4-7721c54d46ce",
+      "kind": "file"
+    },
+    "docs": {
+      "id": "urn:uuid:e5fc160c-bdaf-47d0-9600-7b9e7cf5bb91",
+      "kind": "directory"
+    },
+    "examples": {
+      "id": "urn:uuid:eeb9c0df-b64b-4ba9-b21d-b2a64b027d7b",
+      "kind": "directory"
+    },
+    "website": {
+      "id": "urn:uuid:ef399f57-e615-4c93-9237-6978159315a3",
+      "kind": "directory"
+    }
+  }
+}

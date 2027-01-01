@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "urn:uuid:46a82493-239a-4efa-810e-0ccaf3040533",
+  "metadata": {
+    "description": "Maintained jsony packages/ files."
+  },
+  "parent": {
+    "id": "urn:uuid:879b73d6-1a0f-4d83-8e2c-9f44d5837c1f"
+  },
+  "children": {
+    "core": {
+      "id": "urn:uuid:a1cc6b3c-c416-8e9b-a3ec-a167219053c5",
+      "kind": "directory"
+    },
+    "cbor": {
+      "id": "urn:uuid:7204b9e1-4673-4cf0-b888-6921784f6fc0",
+      "kind": "directory"
+    },
+    "bson": {
+      "id": "urn:uuid:338a8516-ddec-4703-b1d7-39c68d111033",
+      "kind": "directory"
+    },
+    "msgpack": {
+      "id": "urn:uuid:95ff8f12-aa4f-444e-beb1-71b3fb6ab4d5",
+      "kind": "directory"
+    }
+  }
+}

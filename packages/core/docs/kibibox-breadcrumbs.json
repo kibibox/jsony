@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "id": "urn:uuid:a988d661-5800-8582-a03f-ef0f551c2e09",
+  "parent": {
+    "id": "urn:uuid:a1cc6b3c-c416-8e9b-a3ec-a167219053c5"
+  },
+  "metadata": {
+    "description": "JSONY grammar, plugins, graph identity and validation.",
+    "entry": {
+      "$ref": "repo:///packages/core/docs/directory.ts"
+    },
+    "languages": ["TypeScript"],
+    "role": "documentation",
+    "title": "JSONY · Docs"
+  },
+  "children": {
+    "async-conversion.md": {
+      "id": "urn:uuid:4617736d-730a-47b6-8fec-d85cd9824399",
+      "kind": "file",
+      "metadata": {
+        "description": "Asynchronous document conversion."
+      }
+    },
+    "validation.md": {
+      "id": "urn:uuid:21bed419-fe3a-40cd-a157-881a7feb1c25",
+      "kind": "file",
+      "metadata": {
+        "description": "Validation and regression tests."
+      }
+    },
+    "corpus.md": {
+      "id": "urn:uuid:d3df9247-e34f-4cf2-b379-81e246c80dd6",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to Corpus boundaries."
+      }
+    },
+    "directory.ts": {
+      "id": "urn:uuid:82ed7738-07cf-44bd-bcab-3c8c86e2f545",
+      "kind": "file",
+      "metadata": {
+        "description": "Describes local entry points."
+      }
+    },
+    "facade.md": {
+      "id": "urn:uuid:7582cbea-6082-400c-ab7b-1b4c28298e67",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to JSONY v1 facade."
+      }
+    },
+    "context-ownership.md": {
+      "id": "urn:uuid:6c4b5d44-919f-4215-8dfc-24823463e39c",
+      "kind": "file",
+      "metadata": {
+        "description": "Ownership of contextual metadata."
+      }
+    },
+    "hypotheses.md": {
+      "id": "urn:uuid:97391cba-e074-4b11-b43a-74b9f389d851",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to Local working context: `$m.hypotheses`."
+      }
+    },
+    "integration.md": {
+      "id": "urn:uuid:519b2322-b9ff-4c55-a988-7290218010b1",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to Application integration (outside the engine)."
+      }
+    },
+    "interoperability.md": {
+      "id": "urn:uuid:36b2dfd7-d962-45bb-b145-a0404e65c559",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to JavaScript interoperability."
+      }
+    },
+    "performance.md": {
+      "id": "urn:uuid:28fe953f-5a97-45b5-944c-7ef6e3f9a3bd",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to Reproducible v1 performance/size baseline."
+      }
+    },
+    "plugin-boundaries.md": {
+      "id": "urn:uuid:56096fba-e168-4c1a-b280-25a49a558a83",
+      "kind": "file",
+      "metadata": {
+        "description": "Plugin boundaries."
+      }
+    },
+    "plugins.md": {
+      "id": "urn:uuid:0399f283-e587-4853-9fd1-2f750e0d3746",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to Standard JavaScript plugins."
+      }
+    },
+    "schema.md": {
+      "id": "urn:uuid:041a0973-d06f-4123-8753-fe013da7f218",
+      "kind": "file",
+      "metadata": {
+        "description": "Guide to JSONY Schema."
+      }
+    },
+    "graph-invariants.md": {
+      "id": "urn:uuid:cc7df3bd-e92c-4b2b-be55-9e93275c2dcc",
+      "kind": "file",
+      "metadata": {
+        "description": "Graph invariants."
+      }
+    },
+    "ai-integration.md": {
+      "id": "urn:uuid:a3368f76-03d7-4737-8366-146b3af2316b",
+      "kind": "file"
+    },
+    "api.md": {
+      "id": "urn:uuid:7a5b22f7-c70e-4534-8ba8-d1b716ce4326",
+      "kind": "file"
+    },
+    "capabilities.json": {
+      "id": "urn:uuid:9eac7606-3d01-481b-b85b-4ac7c32c55e4",
+      "kind": "file"
+    }
+  }
+}

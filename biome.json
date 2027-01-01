@@ -1,0 +1,12 @@
+{
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 110
+  },
+  "files": {
+    "includes": [
+      "packages/**/*.ts",
+      "!**/dist"
+    ]
+  }
+}

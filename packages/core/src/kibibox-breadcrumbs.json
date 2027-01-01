@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "urn:uuid:4b4cb0c9-6f40-8484-adbe-197adc85d187",
+  "parent": {
+    "id": "urn:uuid:a1cc6b3c-c416-8e9b-a3ec-a167219053c5"
+  },
+  "metadata": {
+    "description": "JSONY · Src provides wire, roundTrip, bad, canonical.",
+    "entry": {
+      "$ref": "repo:///packages/core/src/index.ts"
+    },
+    "languages": ["TypeScript"],
+    "role": "source",
+    "title": "JSONY · Src"
+  },
+  "children": {
+    "contracts": {
+      "id": "urn:uuid:7995e280-0800-86a6-a448-55706c4b1dc8",
+      "kind": "directory",
+      "metadata": {
+        "description": "JSONY · Src · Contracts exposing json4y, normalizeJSONY, y4json, withJSONYMeta, JSONY_SCHEMA_DIALECT, JSONYEditorUrn, JSONY_TEXT_ELEMENT_EDITOR, isJSONYEditorUrn."
+      }
+    },
+    "directory.ts": {
+      "id": "urn:uuid:6f27a700-7249-48e2-a1b9-43100062241f",
+      "kind": "file",
+      "metadata": {
+        "description": "Describes local entry points."
+      }
+    },
+    "impl-v1": {
+      "id": "urn:uuid:26f4e3e0-e161-812d-ab00-74a26c741503",
+      "kind": "directory",
+      "metadata": {
+        "description": "JSONY · Src · Impl v1 provides deferred, asyncTypeCorpus, asyncGraph."
+      }
+    },
+    "index.ts": {
+      "id": "urn:uuid:1285a436-0c96-476e-96d7-b23093e7fe5d",
+      "kind": "file",
+      "metadata": {
+        "description": "Re-exports the JSONY module surface for consumers."
+      }
+    },
+    "jsony.test.unit.ts": {
+      "id": "urn:uuid:e63bfb8c-39db-4dc8-b833-98b71b167556",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks JSON round-trip law across edge corpus and 500 seeded trees."
+      }
+    },
+    "plugin": {
+      "id": "urn:uuid:63c820ea-5b42-8a33-a291-561562237deb",
+      "kind": "directory",
+      "metadata": {
+        "description": "JSONY · Src · Plugin provides AggregateErrorPlugin, ArrayBufferPlugin."
+      }
+    },
+    "test-support.ts": {
+      "id": "urn:uuid:5913bd35-80eb-418c-afbb-ce1d43cf5f06",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports wire, roundTrip, bad, canonical."
+      }
+    },
+    "native.test.unit.ts": {
+      "id": "urn:uuid:b6e45b7a-5570-4621-9c27-e6e4895c6eb5",
+      "kind": "file"
+    },
+    "native.ts": {
+      "id": "urn:uuid:e13e3c45-0885-42d8-86a5-b0741adca9ba",
+      "kind": "file"
+    },
+    "compact.test.unit.ts": {
+      "id": "urn:uuid:10aa4b68-0cb2-4e9d-80f9-73a8e2ff6407",
+      "kind": "file"
+    },
+    "compact.ts": {
+      "id": "urn:uuid:df325851-c92d-489e-aa1e-9f4757628bc4",
+      "kind": "file"
+    },
+    "binary.ts": {
+      "id": "urn:uuid:fa2ce3a6-96ea-4221-aa31-4cb0f3159231",
+      "kind": "file"
+    },
+    "dictionary.test.unit.ts": {
+      "id": "urn:uuid:b7717fb4-d723-415e-8854-2c02028d3103",
+      "kind": "file"
+    },
+    "dictionary.ts": {
+      "id": "urn:uuid:6a174406-2739-4b0b-b1c9-dda6cc0ba157",
+      "kind": "file"
+    }
+  }
+}

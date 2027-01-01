@@ -1,0 +1,11 @@
+# Releasing JSONY
+
+1. Prepare a stable `major.minor.patch` version across the four packages, exact adapter pins and lockfile. Update examples, release tests and the changelog. Keep the workspace private. Use Node 26 and npm 11, run `npm ci`, `npm run build`, then `node scripts/docs.ts --write`. Review the API snapshot, MIT licenses, wire fixtures and package file lists. Run `npm run verify` and `npm run pages:verify`.
+2. Commit the candidate through normal review. Check CI on Node 24 and 26. Start from a clean checkout of that commit. Authenticate with `npm login --registry=https://registry.npmjs.org/` using the authorized publisher. Keep credentials outside the repository.
+3. Run `npm run release:check`. This repeats verification and inspects the actual locally installed tarballs, publisher access and public registry. It never publishes, tags, pushes or deploys. Resolve any blocker before continuing.
+4. Run `npm run release`. Review the commit, publisher, version, sizes and digests, then type the requested confirmation. For an explicitly authorized non-interactive job only, use `npm run release -- --authorize=1.0.1` with the exact intended version. npm handles authentication and additional verification. Never supply passwords or OTPs as script options.
+5. In a new empty directory outside the checkout, run `npm init -y`, install all four packages at the exact released version and exercise the README examples. Check each package's `latest` tag and compare `npm view <package>@<version> dist.integrity` with the plan.
+
+The release uses public access and the stable `latest` tag. It publishes core first, then CBOR, MessagePack and BSON. Each archive must be anonymously downloadable with matching identity, dependencies and SHA-512 before continuing. The local plan and progress logs are in `.dev-artifacts/packages/`. Keep these logs private.
+
+If publication stops, check the registry and retry from the same clean commit and toolchain. Identical published versions are skipped. A conflicting version, incorrect tag or failed integrity check blocks the release. Investigate before choosing a new version. Never unpublish to retry. Tags, GitHub releases and [documentation deployment](../website/github/ACTIVATION.md) are separate steps.

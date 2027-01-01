@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "urn:uuid:338a8516-ddec-4703-b1d7-39c68d111033",
+  "parent": {
+    "id": "urn:uuid:46a82493-239a-4efa-810e-0ccaf3040533"
+  },
+  "metadata": {
+    "title": "bson"
+  },
+  "children": {
+    "README.md": {
+      "id": "urn:uuid:7e440c84-de3f-45f8-92dc-a76ac9be245c",
+      "kind": "file"
+    },
+    "index.test.unit.ts": {
+      "id": "urn:uuid:fc8fb576-7709-43c0-bd7a-65657e544e51",
+      "kind": "file"
+    },
+    "index.ts": {
+      "id": "urn:uuid:b0b68234-d783-4228-9913-c0363ff28782",
+      "kind": "file"
+    },
+    "package.json": {
+      "id": "urn:uuid:b6b6dd0c-89e8-4752-bd69-574553066a8b",
+      "kind": "file"
+    },
+    "tsconfig.json": {
+      "id": "urn:uuid:4838f4b0-e8cd-4745-8152-0520d9d6529b",
+      "kind": "file"
+    }
+  }
+}

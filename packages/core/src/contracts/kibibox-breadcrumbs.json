@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "id": "urn:uuid:7995e280-0800-86a6-a448-55706c4b1dc8",
+  "parent": {
+    "id": "urn:uuid:4b4cb0c9-6f40-8484-adbe-197adc85d187"
+  },
+  "metadata": {
+    "description": "JSONY · Src · Contracts exposing json4y, normalizeJSONY, y4json, withJSONYMeta, JSONY_SCHEMA_DIALECT, JSONYEditorUrn, JSONY_TEXT_ELEMENT_EDITOR, isJSONYEditorUrn.",
+    "entry": {
+      "$ref": "repo:///packages/core/src/contracts/directory.ts"
+    },
+    "languages": ["TypeScript"],
+    "role": "contracts",
+    "title": "JSONY · Src · Contracts"
+  },
+  "children": {
+    "directory.ts": {
+      "id": "urn:uuid:0a7871ac-c77e-41ee-89aa-a7680258e347",
+      "kind": "file",
+      "metadata": {
+        "description": "Describes local entry points."
+      }
+    },
+    "json.grammar.test.unit.ts": {
+      "id": "urn:uuid:369c2596-eac4-48db-beea-ac2107f43ee1",
+      "kind": "file",
+      "metadata": {
+        "description": "Unit verification for JSONY · Src · Contracts."
+      }
+    },
+    "json.hypotheses.test.unit.ts": {
+      "id": "urn:uuid:73069135-ebc3-41a0-8b17-d76feff4496e",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks hypotheses rejects hidden/symbol properties and cycles; shared JSON subtrees remain legal."
+      }
+    },
+    "json.ts": {
+      "id": "urn:uuid:5119ce22-1949-4cf1-b4b7-4226593bf9e1",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports json4y, normalizeJSONY, y4json, withJSONYMeta."
+      }
+    },
+    "laws.aliasing.test.unit.ts": {
+      "id": "urn:uuid:f817bea9-99f0-431f-9cf3-6cd82225f619",
+      "kind": "file",
+      "metadata": {
+        "description": "Unit verification for JSONY · Src · Contracts."
+      }
+    },
+    "laws.generated.test.unit.ts": {
+      "id": "urn:uuid:e40dcf97-3708-45f7-b93b-49b2cf520cc4",
+      "kind": "file",
+      "metadata": {
+        "description": "Unit verification for JSONY · Src · Contracts."
+      }
+    },
+    "schema.test.unit.ts": {
+      "id": "urn:uuid:55279625-eeff-49dd-9c93-ebfd7ca292bb",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks schema accessors, cycles, excessive depth and executable values fail without invoking callbacks."
+      }
+    },
+    "schema.ts": {
+      "id": "urn:uuid:14829f88-7c1e-4926-83db-be6ed655c416",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports JSONY_SCHEMA_DIALECT, JSONYEditorUrn, JSONY_TEXT_ELEMENT_EDITOR, isJSONYEditorUrn."
+      }
+    },
+    "types.test.unit.ts": {
+      "id": "urn:uuid:489fa113-b843-4fd6-8fba-8c5fc241bc60",
+      "kind": "file",
+      "metadata": {
+        "description": "Unit verification for JSONY · Src · Contracts."
+      }
+    },
+    "types.ts": {
+      "id": "urn:uuid:7d9e9e2f-7ced-487d-b0fe-174669bb0c35",
+      "kind": "file",
+      "metadata": {
+        "description": "Defines JSONValue, JSONObject, JSONYType, JSONYMeta."
+      }
+    },
+    "validate.ts": {
+      "id": "urn:uuid:66ffe817-60bc-45ef-803f-68a4698dc894",
+      "kind": "file",
+      "metadata": {
+        "description": "Exports fail, isRecord, keys, assertJSON."
+      }
+    },
+    "validation.malformed.test.unit.ts": {
+      "id": "urn:uuid:faa1912d-0691-4968-b574-d4cc7593045d",
+      "kind": "file",
+      "metadata": {
+        "description": "Checks validation never invokes node or metadata getters."
+      }
+    },
+    "validation.mutation.test.unit.ts": {
+      "id": "urn:uuid:e17a0a68-c933-4d86-bd7d-17bf0315e617",
+      "kind": "file",
+      "metadata": {
+        "description": "Unit verification for JSONY · Src · Contracts."
+      }
+    }
+  }
+}

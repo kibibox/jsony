@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "urn:uuid:e5fc160c-bdaf-47d0-9600-7b9e7cf5bb91",
+  "parent": {
+    "id": "urn:uuid:879b73d6-1a0f-4d83-8e2c-9f44d5837c1f"
+  },
+  "metadata": {
+    "description": "Format guides, compatibility and benchmarks."
+  },
+  "children": {
+    "api-snapshot.json": {
+      "id": "urn:uuid:bfd24d3b-18ad-4f26-9681-0838563f7ec7",
+      "kind": "file"
+    },
+    "comparison.md": {
+      "id": "urn:uuid:a17080b7-d7d4-4946-955f-9db41bd8d054",
+      "kind": "file"
+    },
+    "release.md": {
+      "id": "urn:uuid:deb2efb6-974c-4127-ba2a-b779dd5a351b",
+      "kind": "file"
+    },
+    "results.md": {
+      "id": "urn:uuid:25d30db5-6f10-4b66-a9a5-7ddc64e572db",
+      "kind": "file"
+    },
+    "annotated-format.md": {
+      "id": "urn:uuid:4f7f30c6-89c2-4722-a677-83b983d1e845",
+      "kind": "file"
+    },
+    "binary.md": {
+      "id": "urn:uuid:769d7241-5fc2-442f-bfd0-70c8f637b2ce",
+      "kind": "file"
+    },
+    "compact-format.md": {
+      "id": "urn:uuid:889f6e85-8eb6-4853-863d-add15c66ebcc",
+      "kind": "file"
+    },
+    "compatibility.md": {
+      "id": "urn:uuid:a72f19ac-2d40-44f8-932a-8ee1935ebb0e",
+      "kind": "file"
+    },
+    "configuration.md": {
+      "id": "urn:uuid:7a209d36-a301-4d70-9365-a0b8663ae564",
+      "kind": "file"
+    },
+    "interoperability.md": {
+      "id": "urn:uuid:e2c10735-299e-4be3-81ce-643977542be9",
+      "kind": "file"
+    },
+    "rc2-results.md": {
+      "id": "urn:uuid:bef8c962-111b-409f-a5d8-2148b6b00e92",
+      "kind": "file"
+    },
+    "storage.md": {
+      "id": "urn:uuid:50523f65-c575-4754-8da5-c96107419568",
+      "kind": "file"
+    },
+    "benchmarks.md": {
+      "id": "urn:uuid:b2f7e98a-0ef3-4e4c-9024-583865d5caf6",
+      "kind": "file"
+    },
+    "dictionaries.md": {
+      "id": "urn:uuid:9b87454f-a7ec-4858-9175-46abf7fc306c",
+      "kind": "file"
+    },
+    "formats.md": {
+      "id": "urn:uuid:8edf7d99-eae8-41ab-a26c-84c53b521c39",
+      "kind": "file"
+    },
+    "rc2b-results.md": {
+      "id": "urn:uuid:d5e4fe4a-5e56-4e07-a800-1b76e1ffa696",
+      "kind": "file"
+    }
+  }
+}

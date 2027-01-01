@@ -1,0 +1,477 @@
+{
+  "package": "@kibibox/jsony",
+  "registry": "https://registry.npmjs.org/",
+  "adapters": [
+    "@kibibox/jsony-cbor",
+    "@kibibox/jsony-msgpack",
+    "@kibibox/jsony-bson"
+  ],
+  "version": "1.0.1",
+  "entry": "@kibibox/jsony",
+  "native": {
+    "entry": "@kibibox/jsony/native",
+    "methods": [
+      "encode",
+      "decode",
+      "parse",
+      "stringify"
+    ]
+  },
+  "methods": [
+    "encode",
+    "asyncEncode",
+    "decode",
+    "stringify",
+    "parse",
+    "compact",
+    "annotate",
+    "create",
+    "enrich",
+    "plain",
+    "simplify",
+    "asyncEnrich",
+    "asyncStringify"
+  ],
+  "namespaces": {
+    "document": {
+      "path": "JSONY.document",
+      "compatibilityAlias": "JSONYDocument",
+      "deprecatedAlias": true,
+      "directMethods": [
+        "enrich",
+        "plain",
+        "simplify",
+        "asyncEnrich",
+        "asyncStringify"
+      ],
+      "methods": [
+        "parse",
+        "enrich",
+        "plain",
+        "stringify",
+        "simplify",
+        "asyncEnrich",
+        "asyncStringify",
+        "applyPlugins"
+      ],
+      "readonlyLists": [
+        "defaultPlugins"
+      ]
+    }
+  },
+  "result": "unknown on restoration",
+  "environment": "ESM with corresponding native constructors",
+  "transports": {
+    "compact": 1,
+    "annotated": 1,
+    "binary": {
+      "profile": 1,
+      "entry": "@kibibox/jsony/binary",
+      "methods": [
+        "encode",
+        "decode",
+        "encodeDocument",
+        "decodeDocument",
+        "create"
+      ],
+      "options": [
+        "keys",
+        "prefix",
+        "plugins",
+        "views",
+        "dictionary",
+        "registry",
+        "external",
+        "limits"
+      ],
+      "adapters": [
+        {
+          "package": "@kibibox/jsony-cbor",
+          "name": "CBOR",
+          "dependency": "cborg",
+          "version": "7.0.1",
+          "integerKeys": true,
+          "nativeBigInt": true,
+          "sequence": true,
+          "nativeBytes": true,
+          "browser": true
+        },
+        {
+          "package": "@kibibox/jsony-msgpack",
+          "name": "MessagePack",
+          "dependency": "msgpackr",
+          "version": "2.1.5",
+          "integerKeys": true,
+          "nativeBigInt": false,
+          "sequence": false,
+          "nativeBytes": true,
+          "browser": true
+        },
+        {
+          "package": "@kibibox/jsony-bson",
+          "name": "BSON",
+          "dependency": "bson",
+          "version": "8.0.0",
+          "integerKeys": false,
+          "nativeBigInt": false,
+          "sequence": false,
+          "nativeBytes": true,
+          "browser": true
+        }
+      ]
+    },
+    "dictionary": {
+      "entry": "@kibibox/jsony/dictionary",
+      "format": 1,
+      "hash": "SHA-256",
+      "prepare": [
+        "dictionary",
+        "trainDictionary",
+        "importDictionary"
+      ],
+      "sync": [
+        "dictionaries",
+        "analyzeProperties"
+      ],
+      "errors": [
+        "JSONY_DICTIONARY_NOT_FOUND",
+        "JSONY_DICTIONARY_FINGERPRINT_MISMATCH",
+        "JSONY_DICTIONARY_VERSION_UNSUPPORTED",
+        "JSONY_DICTIONARY_INVALID_IDENTIFIER",
+        "JSONY_DICTIONARY_INVALID_MANIFEST"
+      ]
+    },
+    "storage": {
+      "entry": "@kibibox/jsony/storage",
+      "factory": "storage",
+      "semantic": "jsony:external:1",
+      "errorClass": "StorageError",
+      "options": [
+        "provider",
+        "policy",
+        "threshold",
+        "concurrency",
+        "maxObjects",
+        "maxBytes",
+        "signal",
+        "compact"
+      ],
+      "methods": [
+        "stringify",
+        "parse",
+        "stringifyAsync",
+        "parseAsync",
+        "encodeAsync",
+        "decodeAsync",
+        "encodeDocumentAsync",
+        "decodeDocumentAsync"
+      ],
+      "provider": [
+        "put(bytes, signal?) => Promise<string>",
+        "get(id, signal?) => Promise<Uint8Array>"
+      ],
+      "threshold": "byteLength > 8192",
+      "policies": [
+        "embed",
+        "threshold",
+        "external"
+      ],
+      "retrieval": [
+        "eager",
+        "reference",
+        "lazy"
+      ],
+      "lazy": "explicit load(), retries after rejection",
+      "limits": {
+        "maxObjects": 1024,
+        "maxBytes": 268435456,
+        "concurrency": 4
+      },
+      "errors": [
+        "INVALID_OPTIONS",
+        "INVALID_REFERENCE",
+        "LIMIT",
+        "ASYNC_REQUIRED",
+        "PROVIDER_REQUIRED",
+        "UPLOAD",
+        "DOWNLOAD",
+        "MISSING",
+        "LENGTH",
+        "INTEGRITY",
+        "ABORTED",
+        "TRANSPORT"
+      ]
+    },
+    "document": "JSONY.document",
+    "async": "platform dependent document policies"
+  },
+  "preserves": [
+    "undefined",
+    "bigint",
+    "graph identity",
+    "cycles",
+    "negative zero",
+    "NaN",
+    "infinities"
+  ],
+  "rejects": [
+    "selected reserved keys",
+    "functions",
+    "symbols",
+    "sparse arrays"
+  ],
+  "plugins": [
+    {
+      "name": "Date",
+      "export": "DatePlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Date:1"
+    },
+    {
+      "name": "RegExp",
+      "export": "RegExpPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:RegExp:1"
+    },
+    {
+      "name": "Map",
+      "export": "MapPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Map:1"
+    },
+    {
+      "name": "Set",
+      "export": "SetPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Set:1"
+    },
+    {
+      "name": "URL",
+      "export": "URLPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:URL:1"
+    },
+    {
+      "name": "URLSearchParams",
+      "export": "URLSearchParamsPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:URLSearchParams:1"
+    },
+    {
+      "name": "ArrayBuffer",
+      "export": "ArrayBufferPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:ArrayBuffer:1"
+    },
+    {
+      "name": "SharedArrayBuffer",
+      "export": "SharedArrayBufferPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:SharedArrayBuffer:1"
+    },
+    {
+      "name": "DataView",
+      "export": "DataViewPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:DataView:1"
+    },
+    {
+      "name": "Int8Array",
+      "export": "Int8ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Int8Array:1"
+    },
+    {
+      "name": "Uint8Array",
+      "export": "Uint8ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Uint8Array:1"
+    },
+    {
+      "name": "Uint8ClampedArray",
+      "export": "Uint8ClampedArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Uint8ClampedArray:1"
+    },
+    {
+      "name": "Int16Array",
+      "export": "Int16ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Int16Array:1"
+    },
+    {
+      "name": "Uint16Array",
+      "export": "Uint16ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Uint16Array:1"
+    },
+    {
+      "name": "Int32Array",
+      "export": "Int32ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Int32Array:1"
+    },
+    {
+      "name": "Uint32Array",
+      "export": "Uint32ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Uint32Array:1"
+    },
+    {
+      "name": "Float32Array",
+      "export": "Float32ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Float32Array:1"
+    },
+    {
+      "name": "Float64Array",
+      "export": "Float64ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Float64Array:1"
+    },
+    {
+      "name": "BigInt64Array",
+      "export": "BigInt64ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:BigInt64Array:1"
+    },
+    {
+      "name": "BigUint64Array",
+      "export": "BigUint64ArrayPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:BigUint64Array:1"
+    },
+    {
+      "name": "Error",
+      "export": "ErrorPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:Error:1"
+    },
+    {
+      "name": "TypeError",
+      "export": "TypeErrorPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:TypeError:1"
+    },
+    {
+      "name": "RangeError",
+      "export": "RangeErrorPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:RangeError:1"
+    },
+    {
+      "name": "ReferenceError",
+      "export": "ReferenceErrorPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:ReferenceError:1"
+    },
+    {
+      "name": "SyntaxError",
+      "export": "SyntaxErrorPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:SyntaxError:1"
+    },
+    {
+      "name": "URIError",
+      "export": "URIErrorPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:URIError:1"
+    },
+    {
+      "name": "EvalError",
+      "export": "EvalErrorPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:EvalError:1"
+    },
+    {
+      "name": "AggregateError",
+      "export": "AggregateErrorPlugin",
+      "mode": "sync",
+      "semantic": "jsony:js:AggregateError:1"
+    },
+    {
+      "name": "Blob",
+      "export": "BlobPlugin",
+      "mode": "async",
+      "semantic": "jsony:js:Blob:1"
+    },
+    {
+      "name": "File",
+      "export": "FilePlugin",
+      "mode": "async",
+      "semantic": "jsony:js:File:1"
+    },
+    {
+      "name": "Buffer",
+      "export": "BufferPlugin",
+      "mode": "async",
+      "semantic": "jsony:js:Buffer:1"
+    },
+    {
+      "name": "Promise",
+      "export": "PromisePlugin",
+      "mode": "async"
+    },
+    {
+      "name": "ReadableStream",
+      "export": "ReadableStreamPlugin",
+      "mode": "async",
+      "semantic": "jsony:js:ReadableStream:1"
+    },
+    {
+      "name": "WritableStream",
+      "export": "WritableStreamPlugin",
+      "mode": "async"
+    },
+    {
+      "name": "TransformStream",
+      "export": "TransformStreamPlugin",
+      "mode": "async"
+    },
+    {
+      "name": "Request",
+      "export": "RequestPlugin",
+      "mode": "async",
+      "semantic": "jsony:js:Request:1"
+    },
+    {
+      "name": "Response",
+      "export": "ResponsePlugin",
+      "mode": "async",
+      "semantic": "jsony:js:Response:1"
+    },
+    {
+      "name": "CryptoKey",
+      "export": "CryptoKeyPlugin",
+      "mode": "async",
+      "semantic": "jsony:js:CryptoKey-description:1"
+    },
+    {
+      "name": "WebAssemblyModule",
+      "export": "WebAssemblyModulePlugin",
+      "mode": "async"
+    },
+    {
+      "name": "WebAssemblyMemory",
+      "export": "WebAssemblyMemoryPlugin",
+      "mode": "async",
+      "semantic": "jsony:js:WebAssemblyMemory-snapshot:1"
+    },
+    {
+      "name": "WebAssemblyInstance",
+      "export": "WebAssemblyInstancePlugin",
+      "mode": "async"
+    },
+    {
+      "name": "WeakMap",
+      "export": "WeakMapPlugin",
+      "mode": "async"
+    },
+    {
+      "name": "WeakSet",
+      "export": "WeakSetPlugin",
+      "mode": "async"
+    }
+  ],
+  "examples": "examples/run.ts"
+}
