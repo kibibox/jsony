@@ -1,11 +1,16 @@
 # Releasing JSONY
 
-1. Prepare a stable `major.minor.patch` version across the four packages, exact adapter pins and lockfile. Update examples, release tests and the changelog. Keep the workspace private. Use Node 26 and npm 11, run `npm ci`, `npm run build`, then `node scripts/docs.ts --write`. Review the API snapshot, MIT licenses, wire fixtures and package file lists. Run `npm run verify` and `npm run pages:verify`.
-2. Commit the candidate through normal review. Check CI on Node 24 and 26. Start from a clean checkout of that commit. Authenticate with `npm login --registry=https://registry.npmjs.org/` using the authorized publisher. Keep credentials outside the repository.
-3. Run `npm run release:check`. This repeats verification and inspects the actual locally installed tarballs, publisher access and public registry. It never publishes, tags, pushes or deploys. Resolve any blocker before continuing.
-4. Run `npm run release`. Review the commit, publisher, version, sizes and digests, then type the requested confirmation. For an explicitly authorized non-interactive job only, use `npm run release -- --authorize=1.0.1` with the exact intended version. npm handles authentication and additional verification. Never supply passwords or OTPs as script options.
-5. In a new empty directory outside the checkout, run `npm init -y`, install all four packages at the exact released version and exercise the README examples. Check each package's `latest` tag and compare `npm view <package>@<version> dist.integrity` with the plan.
+Use normal Git commits for development. Install dependencies with `npm ci` on Node 26 with npm 11, Git and Chrome. Set `CHROME_PATH` to the executable outside the default macOS installation.
 
-The release uses public access and the stable `latest` tag. It publishes core first, then CBOR, MessagePack and BSON. Each archive must be anonymously downloadable with matching identity, dependencies and SHA-512 before continuing. The local plan and progress logs are in `.dev-artifacts/packages/`. Keep these logs private.
+- **npm run build** compiles and verifies all four packages, synchronizes package documentation, checks API and wire compatibility, installs local archives in independent consumers and exercises the website in Chrome. Review generated changes before committing.
+- **npm run publish** is for an owner-authorized release from clean, synchronized main. Authenticate with GitHub CLI and npm for the public registry. Keep credentials outside the checkout and answer npm authentication prompts directly.
 
-If publication stops, check the registry and retry from the same clean commit and toolchain. Identical published versions are skipped. A conflicting version, incorrect tag or failed integrity check blocks the release. Investigate before choosing a new version. Never unpublish to retry. Tags, GitHub releases and [documentation deployment](../website/github/ACTIVATION.md) are separate steps.
+Review the proposed version and publisher before typing the requested confirmation. Only the patch increments automatically, including from 1.0.99 to 1.0.100. Major and minor changes require an explicit owner decision. The private workspace and wire profiles keep their own versions.
+
+The command updates manifests, exact core pins, lockfile, guides and changelog, runs the build and pushes a release commit normally. It publishes verified archives under `latest` in core, CBOR, MessagePack and BSON order. It verifies public metadata and downloaded bytes, pushes an annotated version tag and creates the GitHub release. Check the [Pages deployment](../website/github/ACTIVATION.md) and the [live version](https://kibibox.github.io/jsony/) after publication.
+
+## Interrupted publication
+
+Keep the checkout, release commit and private files under `.git/jsony-release`. Run `npm run publish` again from the same clean checkout. It resumes the recorded version and verifies each existing archive against npm before skipping it. A different digest, dependency or latest tag stops publication. Investigate any conflict or unexpected remote change. Never unpublish, retag or force push to retry.
+
+If preparation fails before the release commit, inspect the working tree and staged changes before restoring the clean starting state. No npm write occurs before the release commit reaches GitHub.

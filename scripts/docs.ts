@@ -10,7 +10,7 @@ import { JSONY } from "@kibibox/jsony";
 const core = "packages/core/",
   read = (f: string) => fs.readFileSync(f, "utf8"),
   sync = (f: string, v: string) => {
-    if (process.argv.includes("--write")) fs.writeFileSync(f, v);
+    if (process.argv.includes("--write") || (process.argv.includes("--sync") && [core + "README.md", core + "SECURITY.md", core + "docs/capabilities.json"].includes(f))) fs.writeFileSync(f, v);
     assert.equal(read(f), v, "Drift in " + f);
   };
 const license = verifyLicense(".").toString("utf8");

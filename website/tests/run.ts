@@ -45,7 +45,8 @@ assert.equal(new Set(routes.map((r) => r.title)).size, routes.length);
 const template = read("website/github/pages.yml.template");
 assert.equal(read(".github/workflows/pages.yml"), template);
 assert.match(template, /workflow_dispatch:/);
-assert.doesNotMatch(template, /push:|pull_request:/);
+assert.match(template, /push:\s+branches: \[main\]/);
+assert.doesNotMatch(template, /pull_request:/);
 for (const gate of [
   "github.event.repository.visibility",
   "refs/heads/main",

@@ -11,8 +11,10 @@ for focused iterations and `npm run format` to format packages. For site changes
 run `npm run pages:verify` with CHROME_PATH pointing to Chrome. Use synthetic
 fixtures and compare equivalent operations with `npm run benchmark:quick`.
 Keep the root private and the four packages configured for public npm access.
-Only `npm run release` may publish after explicit confirmation. Follow
-[the release procedure](docs/release.md). Never stage or deploy automatically.
+Only `npm run publish` may publish after explicit confirmation. Follow
+[the release procedure](docs/release.md). Use ordinary Git commits. Only a confirmed release stages release files.
+Automatic versions increment the patch only. Major and minor changes require
+the owner. Retry interrupted publication from the same checkout and commit.
 See [Contributing](CONTRIBUTING.md) for generated files and review checks.
 
 ## TypeScript-only executable source

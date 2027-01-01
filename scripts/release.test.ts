@@ -95,7 +95,7 @@ for (const [name, body] of Object.entries({
 }
 
 import { createHash } from "node:crypto";
-import { checkVersion, preflight, release } from "./publish.ts";
+import { checkVersion, nextPatch, prepare, preflight, release } from "./publish.ts";
 import { registry, version } from "./release.ts";
 
 test("stable release requires canonical SemVer and a clean verified checkout", () => {
@@ -244,4 +244,41 @@ test("wrong anonymous registry bytes stop publication after core", async (t) => 
     /public bytes/,
   );
   assert.deepEqual(calls, ["@kibibox/jsony"]);
+});
+
+test("patch progression never rolls into minor or major", () => {
+  assert.equal(nextPatch("1.0.99"), "1.0.100");
+  assert.equal(nextPatch("2.99.100"), "2.99.101");
+  assert.throws(() => nextPatch("1.0.9007199254740991"));
+});
+
+test("prepare aligns package and lock versions and leaves the workspace private", (t) => {
+  const base = fs.mkdtempSync(os.tmpdir() + "/jsony-prepare-");
+  t.after(() => fs.rmSync(base, { recursive: true, force: true }));
+  for (const dir of dirs) {
+    fs.mkdirSync(base + "/" + dir, { recursive: true });
+    for (const file of ["package.json", "README.md"])
+      fs.copyFileSync(dir + "/" + file, base + "/" + dir + "/" + file);
+  }
+  fs.mkdirSync(base + "/packages/core/docs");
+  for (const file of [
+    "package-lock.json",
+    "CHANGELOG.md",
+    "llms.txt",
+    "packages/core/docs/ai-integration.md",
+  ])
+    fs.copyFileSync(file, base + "/" + file);
+  const target = nextPatch(version);
+  prepare(base, target);
+  const read = (file: string) => JSON.parse(fs.readFileSync(base + "/" + file, "utf8"));
+  const lock = read("package-lock.json").packages;
+  assert.equal(read("package.json").private, true);
+  assert.equal(read("package.json").version, lock[""].version);
+  for (const dir of dirs.slice(1)) {
+    const pkg = read(dir + "/package.json");
+    assert.equal(pkg.version, target);
+    assert.equal(lock[dir].version, target);
+    if (dir !== "packages/core") assert.equal(pkg.dependencies["@kibibox/jsony"], target);
+    assert.deepEqual(lock[dir].dependencies, pkg.dependencies);
+  }
 });

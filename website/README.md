@@ -30,7 +30,7 @@ Choose another port with `PORT=4190 npm run pages:dev`. Select a different mount
 
 ## Publication and recovery
 
-Follow [the deployment checklist](github/ACTIVATION.md). The default public-source state includes conditional npm instructions and local installation. Set JSONY_PAGES_STATE to stable only after registry verification. The workflow requires manual dispatch and a public repository.
+Follow [the deployment checklist](github/ACTIVATION.md). The default public-source state includes conditional npm instructions and local installation. Set JSONY_PAGES_STATE to stable only after registry verification. The workflow runs on public main pushes and accepts manual dispatch after npm publication.
 
 For missing assets, verify the mount and rebuild before starting preview. For a busy port use PORT. If Chrome is missing set CHROME_PATH. For an unexpected artifact identify its origin before cleaning and rebuilding. A stale docs check requires reviewing upstream source and generated package documentation. Avoid bypassing verification. If a production change fails, disable the publication variable and use the last reviewed source through a new authorized build. No generated history or deployment branch is required.
 

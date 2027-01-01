@@ -229,7 +229,8 @@ try {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   }
-  fs.writeFileSync(out + (chrome ? "/browser.json" : "/packages.json"), JSON.stringify(report, null, 2));
+  if (chrome) fs.writeFileSync(out + "/browser.json", JSON.stringify(report, null, 2));
+  fs.writeFileSync(out + "/packages.json", JSON.stringify(report, null, 2));
 } finally {
   await chrome?.close();
 }

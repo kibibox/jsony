@@ -1,5 +1,7 @@
 # Binary profiles and compatibility
 
+Install from npm using [CBOR](https://www.npmjs.com/package/@kibibox/jsony-cbor), [MessagePack](https://www.npmjs.com/package/@kibibox/jsony-msgpack) or [BSON](https://www.npmjs.com/package/@kibibox/jsony-bson).
+
 Each package exports an immutable default codec and a create(options) factory. CBOR, MessagePack and BSON all implement BinaryCodec from @kibibox/jsony/binary. Inspect id, version and capabilities without probing application values. encode accepts unknown and returns Uint8Array. decode accepts Uint8Array and returns unknown. encodeDocument and decodeDocument retain compatible annotations. Options include prefix or keys, plugins, views, dictionary, registry, external and limits. Apply asyncEncode on a configured compact instance, then annotate and encodeDocument for supported materialized documents. No implicit asynchronous operations.
 
 The root import has zero runtime dependencies and never loads this transport layer. Binary codecs call the same compact projection and graph resolver. A prepared dictionary is optional. On ordinary reads the physical traversal can return checked plain objects directly. On enriched reads the annotated resolver restores identities and invokes registered callbacks.

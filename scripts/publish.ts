@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import { setTimeout as delay } from "node:timers/promises";
-import { registry, version, workspace, validate } from "./release.ts";
+import { registry, version, workspace } from "./release.ts";
 
 const order = ["core", "cbor", "msgpack", "bson"] as const;
 const directory = path.resolve(".dev-artifacts/packages");
@@ -38,11 +38,10 @@ function verifyFile(item: Artifact) {
 }
 
 // The adapter suite packs, inspects and independently installs these exact files.
-function verifiedArchives(): Artifact[] {
+function verifiedArchives(version: string): Artifact[] {
   const report = read(path.join(directory, "packages.json"));
   return order.map((id) => {
     const pkg = read("packages/" + id + "/package.json");
-    validate(id, pkg);
     const file = path.join(directory, pkg.name.slice(1).replace("/", "-") + "-" + version + ".tgz");
     const item = {
       name: pkg.name,
@@ -113,7 +112,7 @@ const npmRegistry: Registry = {
   },
 };
 
-async function present(client: Registry, item: Artifact, publisher?: Publisher) {
+async function present(client: Registry, item: Artifact, version: string, publisher?: Publisher) {
   const doc = await client.listing(item.name);
   if (!doc) {
     if (!publisher) return false;
@@ -172,6 +171,7 @@ export async function release(
   client: Registry,
   confirm?: () => Promise<boolean>,
   record: (message: string) => void = console.log,
+  target = version,
 ) {
   assert(publisher.user, "Missing npm authentication");
   assert.deepEqual(
@@ -182,9 +182,9 @@ export async function release(
   try {
     for (const item of items) {
       verifyFile(item);
-      if (await present(client, item, publisher)) done.add(item.name);
+      if (await present(client, item, target, publisher)) done.add(item.name);
     }
-    record(`JSONY ${version} | ${registry} | ${publisher.user} | public | latest`);
+    record(`JSONY ${target} | ${registry} | ${publisher.user} | public | latest`);
     for (const item of items)
       record(
         `${done.has(item.name) ? "skip" : "publish"} ${item.name} ${item.size} bytes SHA-256 ${item.sha256} ${item.integrity}`,
@@ -194,13 +194,13 @@ export async function release(
     for (const item of items) {
       if (done.has(item.name)) continue;
       verifyFile(item);
-      if (!(await present(client, item, publisher))) {
+      if (!(await present(client, item, target, publisher))) {
         verifyFile(item);
         record("Attempting " + item.name);
         client.publish(item);
         // Retry public reads only. Never retry an ambiguous write.
         for (let attempt = 0; ; attempt++) {
-          if (await present(client, item)) break;
+          if (await present(client, item, target)) break;
           assert(attempt < 6, item.name + " not yet visible on npm");
           await delay(3000);
         }
@@ -231,69 +231,183 @@ function npm(...args: string[]) {
   }
   return result.stdout.trim();
 }
-async function main() {
-  const [mode, option, ...extra] = process.argv.slice(2);
-  assert(mode === "check" || mode === "publish");
-  const authorization = "--authorize=" + version;
-  assert(
-    !extra.length && (!option || (mode === "publish" && option === authorization)),
-    "Unexpected release options",
+export function nextPatch(current: string) {
+  checkVersion(current);
+  const [major, minor, patch] = current.split(".");
+  const next = major + "." + minor + "." + (Number(patch) + 1);
+  checkVersion(next);
+  return next;
+}
+
+const manifests = order.map((id) => "packages/" + id + "/package.json");
+const guides = [
+  "README.md",
+  "llms.txt",
+  "packages/core/docs/ai-integration.md",
+  ...order.slice(1).map((id) => "packages/" + id + "/README.md"),
+];
+const files = [
+  ...manifests,
+  ...guides,
+  "package-lock.json",
+  "CHANGELOG.md",
+  "packages/core/README.md",
+  "packages/core/docs/capabilities.json",
+];
+
+export function prepare(base: string, target: string) {
+  assert.equal(target, nextPatch(version));
+  const file = (name: string) => path.join(base, name);
+  const save = (name: string, data: unknown) =>
+    fs.writeFileSync(file(name), JSON.stringify(data, null, 2) + "\n");
+  const lock = read(file("package-lock.json"));
+  for (const name of manifests) {
+    const pkg = read(file(name));
+    const entry = lock.packages[path.dirname(name)];
+    assert.equal(pkg.version, version);
+    pkg.version = entry.version = target;
+    if (pkg.dependencies) pkg.dependencies["@kibibox/jsony"] = entry.dependencies["@kibibox/jsony"] = target;
+    save(name, pkg);
+  }
+  save("package-lock.json", lock);
+  for (const name of guides) {
+    const body = fs.readFileSync(file(name), "utf8");
+    assert(body.includes(version), name);
+    fs.writeFileSync(file(name), body.replaceAll(version, target));
+  }
+  const log = file("CHANGELOG.md");
+  const history = fs.readFileSync(log, "utf8");
+  assert(history.startsWith("# Changelog\n\n## " + version + " "));
+  fs.writeFileSync(
+    log,
+    history.replace("# Changelog\n", "# Changelog\n\n## " + target + " — Patch release\n"),
   );
-  const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
-  const status = () => git("status", "--porcelain", "--untracked-files=all");
-  const head = git("rev-parse", "HEAD");
-  const unchanged = () =>
-    assert(!status() && git("rev-parse", "HEAD") === head, "Checkout changed during verification");
-  preflight(status(), npm("config", "get", "registry"), npm("config", "get", "@kibibox:registry"), () => {
-    workspace();
-    execFileSync("npm", ["run", "verify"], { stdio: "inherit" });
-    unchanged();
-  });
-  const items = verifiedArchives();
-  fs.writeFileSync(path.join(directory, "verified.json"), JSON.stringify(items, null, 2));
+}
+
+const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
+const gh = (...args: string[]) => execFileSync("gh", args, { encoding: "utf8" }).trim();
+const repo = "kibibox/jsony";
+const status = () => git("status", "--porcelain", "--untracked-files=all");
+const head = () => git("rev-parse", "HEAD");
+const remote = (ref: string) => git("ls-remote", "--refs", "origin", ref).split(/\s/)[0];
+type Pending = { target: string; parent: string; tree: string; items: Artifact[] };
+
+async function main() {
+  assert.deepEqual(process.argv.slice(2), ["publish"]);
+  assert.equal(git("branch", "--show-current"), "main");
+  preflight(status(), npm("config", "get", "registry"), npm("config", "get", "@kibibox:registry"), workspace);
+  for (const args of [[], ["--push"]])
+    assert.match(
+      git("remote", "get-url", ...args, "--all", "origin"),
+      /^(?:git@github(?:\.com|-kibibox):|https:\/\/github\.com\/)kibibox\/jsony(?:\.git)?$/,
+    );
+  assert.equal(gh("repo", "view", repo, "--json", "url", "--jq", ".url"), "https://github.com/" + repo);
+  const upstream = gh("api", "repos/" + repo + "/commits/main", "--jq", ".sha");
+  assert.equal(remote("refs/heads/main"), upstream);
   const user = npm("whoami", "--registry=" + registry);
   assert(user, "Missing npm authentication");
-  const query = (...args: string[]) => JSON.parse(npm(...args, "--registry=" + registry, "--json"));
-  const member =
-    user === "kibibox" || ["owner", "admin", "developer"].includes(query("org", "ls", "kibibox", user)[user]);
-  const publisher = {
-    user,
-    member,
-    rights: query("access", "list", "packages", user),
-    owned: query("access", "list", "packages", "@kibibox"),
-  };
-  const confirm = async () => {
-    if (option === authorization && !process.stdin.isTTY) return true;
-    assert(process.stdin.isTTY && process.stdout.isTTY, "Non-interactive release requires " + authorization);
-    const prompt = createInterface({ input: process.stdin, output: process.stdout });
-    try {
-      return (await prompt.question("Type publish " + version + " to confirm: ")) === "publish " + version;
-    } finally {
-      prompt.close();
+  const rights = JSON.parse(npm("access", "list", "packages", user, "--registry=" + registry, "--json"));
+  const record = git("rev-parse", "--git-path", "jsony-release");
+  const pending: Pending | undefined = fs.existsSync(record + "/pending.json")
+    ? read(record + "/pending.json")
+    : undefined;
+  const target = pending?.target ?? nextPatch(version);
+  const tag = "v" + target;
+  const parent = pending?.parent ?? head();
+  const message = "Release JSONY " + tag;
+  assert(upstream === parent || upstream === head(), "Unexpected remote main");
+  if (pending) {
+    assert.equal(version, target);
+    assert.equal(git("rev-parse", "HEAD^{tree}"), pending.tree);
+    assert.equal(git("rev-parse", "HEAD^"), parent);
+  } else {
+    assert(!remote("refs/tags/" + tag) && !git("tag", "--list", tag), "Tag exists");
+    for (const file of manifests) {
+      const { name } = read(file);
+      assert.equal(rights[name], "read-write", name);
+      const doc = await npmRegistry.listing(name);
+      assert(doc && !doc.versions[target], name + " conflict or unavailable");
+      assert.equal(doc["dist-tags"].latest, version, name + " unexpected latest");
     }
-  };
-  const log = path.join(directory, "release-" + Date.now() + ".log");
-  const record = (line: string) => {
-    console.log(line);
-    fs.appendFileSync(log, line + "\n", { mode: 0o600 });
-  };
-  record("Commit " + head);
+  }
+  const expected = head();
+  console.log(pending ? "Resume" : "Prepare", target, registry, user, "public latest");
+  assert(process.stdin.isTTY && process.stdout.isTTY, "Interactive confirmation required");
+  const prompt = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    assert.equal(await prompt.question("Type publish " + target + " to confirm: "), "publish " + target);
+  } finally {
+    prompt.close();
+  }
+  assert(!status() && head() === expected);
+  if (!pending) {
+    prepare(".", target);
+    execFileSync("npm", ["run", "build"], { stdio: "inherit" });
+    const items = verifiedArchives(target);
+    fs.mkdirSync(record, { mode: 0o700 });
+    for (const item of items) {
+      const copy = path.join(record, path.basename(item.file));
+      fs.copyFileSync(item.file, copy);
+      item.file = copy;
+      verifyFile(item);
+    }
+    git("add", "--", ...files);
+    assert.equal(git("diff", "--name-only"), "");
+    assert.equal(head(), parent);
+    const tree = git("write-tree");
+    fs.writeFileSync(record + "/pending.json", JSON.stringify({ target, parent, tree, items }));
+    git("commit", "-m", message);
+  }
+  const state: Pending = read(record + "/pending.json");
+  const commit = head();
+  assert.equal(git("rev-parse", "HEAD^{tree}"), state.tree);
+  assert.equal(git("rev-parse", "HEAD^"), parent);
+  const unchanged = () => assert(!status() && head() === commit && remote("refs/heads/main") === commit);
+  const publisher = { user, rights, member: false, owned: {} };
+  await release(state.items, publisher, npmRegistry, undefined, console.log, target);
+  if (upstream !== commit) git("push", "origin", commit + ":refs/heads/main");
+  unchanged();
   await release(
-    items,
+    state.items,
     publisher,
     {
       ...npmRegistry,
       publish(item) {
         unchanged();
-        assert.equal(npm("whoami", "--registry=" + registry), user, "Publisher changed");
+        assert.equal(npm("whoami", "--registry=" + registry), user);
         verifyFile(item);
         npmRegistry.publish(item);
       },
     },
-    mode === "publish" ? confirm : undefined,
-    record,
+    async () => true,
+    console.log,
+    target,
   );
-  console.log(mode === "check" ? "READY TO RELEASE" : "All four public archives verified");
+  unchanged();
+  if (!git("tag", "--list", tag)) git("tag", "-a", tag, commit, "-m", message);
+  assert.equal(git("rev-parse", tag + "^{commit}"), commit);
+  const ref = "refs/tags/" + tag;
+  if (!remote(ref)) git("push", "origin", ref);
+  assert.equal(remote(ref), git("rev-parse", ref));
+  if (
+    !gh("release", "list", "-R", repo, "--limit", "100", "--json", "tagName", "--jq", ".[].tagName")
+      .split("\n")
+      .includes(tag)
+  )
+    gh(
+      "release",
+      "create",
+      tag,
+      "-R",
+      repo,
+      "--verify-tag",
+      "--generate-notes",
+      "--title",
+      "JSONY " + target,
+    );
+  gh("workflow", "run", "pages.yml", "-R", repo, "--ref", "main");
+  fs.renameSync(record, record + "-" + target);
+  console.log("Published", tag, "and requested Pages deployment");
 }
 if (import.meta.main)
   main().catch((error: unknown) => {

@@ -3,6 +3,8 @@
 
 From memory to JSON and back.
 
+[Website](https://kibibox.github.io/jsony/) · [Documentation](https://kibibox.github.io/jsony/docs/) · [Playground](https://kibibox.github.io/jsony/playground/) · [npm](https://www.npmjs.com/package/@kibibox/jsony) · [GitHub](https://github.com/kibibox/jsony)
+
 JSONY is a TypeScript-first serialization library that preserves rich JavaScript values, shared object identity, circular references and binary data. It builds on JSON with an annotated document model, optional binary transports and asynchronous storage for large attachments.
 
 Pronounced **JAY-suh-nee** · [Listen to JSONY](https://github.com/kibibox/jsony/blob/main/docs/sound/JSONY.mp3)
@@ -51,7 +53,7 @@ const parsed: JSONYNode = JSONY.document.parse(annotated);
 
 ## Install from npm
 
-Use these commands when version 1.0.1 is available on the public registry. If it is unavailable, build from source below.
+Install the core package or choose a binary adapter.
 
 ```sh
 npm install @kibibox/jsony
@@ -69,19 +71,13 @@ npm install @kibibox/jsony-bson
 
 Build local archives to test a checkout or use JSONY without a registry installation.
 
-Use Git, Node.js 24 or 26 and npm. Clone the repository and build all four packages.
+Use Git, Chrome, Node.js 24 or 26 and npm. Set CHROME_PATH to the Chrome executable outside the default macOS location. Clone the repository and build all four packages.
 
 ```sh
 git clone https://github.com/kibibox/jsony.git
 cd jsony
 npm ci
 npm run build
-```
-
-Run the full verification suite to test the build and generate local package archives.
-
-```sh
-npm run verify
 ```
 
 From the repository root, save the absolute archive paths in the same shell.

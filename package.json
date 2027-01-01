@@ -11,9 +11,7 @@
     "packages/*"
   ],
   "scripts": {
-    "release:check": "node scripts/publish.ts check",
-    "release": "node scripts/publish.ts publish",
-    "build": "npm run build -w @kibibox/jsony && npm run build -w @kibibox/jsony-cbor && npm run build -w @kibibox/jsony-msgpack && npm run build -w @kibibox/jsony-bson",
+    "build": "npm run verify && npm run pages:validate",
     "typecheck": "npm run typecheck --workspaces && tsc -p tsconfig.tests.json && tsc -p tsconfig.tools.json && tsc -p website",
     "typecheck:tests": "npm run typecheck",
     "test": "npm run test:unit --workspaces && npm run test:adapters",
@@ -24,7 +22,7 @@
     "verify:typescript-source": "node --test scripts/typescript-source.test.ts && node scripts/typescript-source.ts",
     "verify:naming": "node --test scripts/naming.test.ts && node scripts/naming.ts",
     "verify:isolation": "node --test scripts/isolation.test.ts && node scripts/isolation.ts",
-    "verify": "npm run build && npm run verify:isolation && npm run verify:naming && npm run verify:typescript-source && npm run typecheck && npm test && npm run verify:boundaries && npm run verify:packaging && npm run verify:documentation && npm run verify:examples && npm run verify:adapters",
+    "verify": "npm run build:compile && npm run verify:isolation && npm run verify:naming && npm run verify:typescript-source && npm run typecheck && npm test && npm run verify:boundaries && node scripts/docs.ts --sync && npm run verify:packaging && npm run verify:examples && npm run verify:adapters",
     "format": "biome format --write packages",
     "lint": "biome lint packages",
     "format:check": "biome format packages",
@@ -50,16 +48,19 @@
     "test:binary": "npm run test:unit -w @kibibox/jsony-cbor",
     "test:compatibility": "node --test scripts/golden.test.ts && node --import tsx --test packages/core/src/native.test.unit.ts packages/core/src/compact.test.unit.ts",
     "benchmark:formats": "node scripts/formats.ts",
-    "verify:adapters": "node scripts/adapters.ts && node scripts/consumer.ts",
+    "verify:adapters": "node scripts/adapters.ts --browser && node scripts/consumer.ts",
     "test:adapters": "node --test scripts/conformance.ts scripts/storage.test.ts scripts/release.test.ts scripts/golden.test.ts && node scripts/mutations.ts",
     "verify:browser": "node scripts/adapters.ts --browser",
-    "pages:build": "npm run build && node website/src/build/build.ts",
-    "pages:dev": "npm run build && node website/src/build/server.ts --dev",
+    "pages:build": "npm run build:compile && node website/src/build/build.ts",
+    "pages:dev": "npm run build:compile && node website/src/build/server.ts --dev",
     "pages:preview": "node website/src/build/server.ts",
     "pages:clean": "node website/src/build/build.ts --clean",
     "pages:check-links": "node website/src/build/check.ts",
     "pages:test": "tsc -p website && node website/tests/run.ts",
-    "pages:verify": "npm run pages:build && npm run verify:documentation && npm run pages:test && npm run pages:check-links"
+    "pages:verify": "npm run pages:build && npm run verify:documentation && npm run pages:test && npm run pages:check-links",
+    "build:compile": "npm run build -w @kibibox/jsony && npm run build -w @kibibox/jsony-cbor && npm run build -w @kibibox/jsony-msgpack && npm run build -w @kibibox/jsony-bson",
+    "pages:validate": "node website/src/build/build.ts && node website/tests/run.ts && npm run pages:check-links",
+    "publish": "node scripts/publish.ts publish"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.13",

@@ -5,7 +5,9 @@ Pronounced **JAY-suh-nee** · [Listen to JSONY](https://github.com/kibibox/jsony
 
 **From memory to JSON and back.**
 
-When available on npm, install with `npm install @kibibox/jsony-bson`. The adapter requires the exact matching core version, which npm installs as a dependency.
+[Website](https://kibibox.github.io/jsony/) · [Documentation](https://kibibox.github.io/jsony/docs/) · [Adapter guide](https://kibibox.github.io/jsony/docs/formats/) · [GitHub](https://github.com/kibibox/jsony) · [npm](https://www.npmjs.com/package/@kibibox/jsony-bson)
+
+Install with `npm install @kibibox/jsony-bson`. The adapter requires the exact matching core version, which npm installs as a dependency.
 
 [Build from source](https://github.com/kibibox/jsony#install-from-source) and install the matching 1.0.1 core and BSON tarballs. ESM with TypeScript declarations.
 

@@ -1,16 +1,16 @@
 # Contributing
 
-Use Node 26 and npm. Run `npm ci`, `npm run verify` and `npm run benchmark:quick`. Use synthetic data. Include a regression and an independent value or graph assertion for every fix. Preserve the canonical grammar and the document entry. Follow [the core maintainer rules](packages/core/AGENTS.md).
+Use Node 26 and npm. Run `npm ci`, `npm run build` and `npm run benchmark:quick`. Use synthetic data. Include a regression and an independent value or graph assertion for every fix. Preserve the canonical grammar and the document entry. Follow [the core maintainer rules](packages/core/AGENTS.md).
 
 Edit the root README and SECURITY files. After building, run `node scripts/docs.ts --write` and review the generated package copies, capability list and API snapshot. Review declaration changes before accepting a snapshot update. Run `npm run benchmark:browser` with Chrome installed. See [the maintainer release procedure](docs/release.md).
 
 ## Local verification
 
-Use npm 11 with Node 26 for development. CI also checks Node 24. Use a clean checkout and the committed lockfile. All build tools are local dev dependencies. Install Git for the temporary index tests. No service accounts or adjacent repositories are needed.
+Use npm 11 with Node 26 and Chrome for development. Set CHROME_PATH outside the default macOS location. CI also checks Node 24. Use a clean checkout and the committed lockfile. All build tools are local dev dependencies. Install Git for the temporary index tests. No service accounts or adjacent repositories are needed.
 
 | After npm ci | Purpose |
 |---|---|
-| npm run build | Emit core and then adapters |
+| npm run build | Compile, verify, pack, test consumers and check the website in Chrome |
 | npm run typecheck | Strict checks including tests |
 | npm test | Workspace units, conformance, historical bytes, storage, release guards and mutation probes |
 | npm run test:compact / npm run test:compatibility | Focused compact and migration checks |
@@ -20,7 +20,7 @@ Use npm 11 with Node 26 for development. CI also checks Node 24. Use a clean che
 | npm run verify:documentation / npm run verify:examples | Generated files, links and runnable examples |
 | npm run verify:packaging / npm run verify:adapters | Local archives and independent offline consumers |
 | npm run lint / npm run format:check | Inspect diagnostics and formatting |
-| npm run verify:browser | Optional Chrome and IndexedDB round trips with CHROME_PATH set to the executable |
+| npm run verify:browser | Chrome and IndexedDB round trips with CHROME_PATH set to the executable |
 | npm run benchmark:semantics | Compare restoration before interpreting timings |
 
 Build before focused checks. Offline package checks reuse tarballs cached by npm ci and seed only third-party resolutions from the lockfile. JSONY packages always come from newly built archives. The full verify command includes build, type checks, tests, boundaries, packaging, docs, examples and adapters. Review changes to exports, declarations, wire fixtures and rejection behavior explicitly. Document compatibility and migration for any change. Use [private disclosure](SECURITY.md) for security concerns.
@@ -38,3 +38,10 @@ Keep JSON and JSONY intact in names such as `JSONYNode`, `JSONValue` and
 `toJSONY`. Use lowercase for initial camelCase tokens (`jsonyPlugin`, `jsonValue`),
 paths and package names. Preserve external APIs and wire identities.
 Run `npm run verify:naming` before review.
+
+## Maintenance
+
+Use ordinary Git commits for development. Run `npm run build` to verify the checkout.
+Only the owner initiates `npm run publish`. It increments the patch only.
+Major and minor changes require an owner decision. Retry interrupted publication
+in the same checkout to reuse the verified archives and release commit.

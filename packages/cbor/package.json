@@ -39,7 +39,7 @@
     "serialization",
     "typescript"
   ],
-  "homepage": "https://github.com/kibibox/jsony#readme",
+  "homepage": "https://kibibox.github.io/jsony/docs/cbor/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kibibox/jsony.git",

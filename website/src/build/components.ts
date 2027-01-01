@@ -81,7 +81,7 @@ ${
     : ""
 }</article>
 ${group && outline ? "<aside><strong>On this page</strong>" + outline + "</aside>" : ""}
-</main><footer class="frame"><span>${site.copyright}</span><a href="${base}docs/license/">MIT License</a><a href="${base}notices.txt">Third-party notices</a><a href="${site.company}">KibiBox ↗</a></footer></body></html>`;
+</main><footer class="frame"><span>${site.copyright}</span><a href="https://www.npmjs.com/package/@kibibox/jsony">npm ↗</a><a href="${site.repo}/issues">GitHub issues ↗</a><a href="${base}docs/license/">MIT License</a><a href="${base}notices.txt">Third-party notices</a><a href="${site.company}">KibiBox ↗</a></footer></body></html>`;
 }
 export function home(base: string) {
   const customer = { name: "Alice", joined: new Date("2026-01-01T00:00:00Z") };
