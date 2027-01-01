@@ -10,7 +10,7 @@ Pronounced **JAY-suh-nee** · [Listen to JSONY](https://github.com/kibibox/jsony
 
 Install with `npm install @kibibox/jsony-bson`. The adapter requires the exact matching core version, which npm installs as a dependency.
 
-[Build from source](https://github.com/kibibox/jsony#install-from-source) and install the matching 1.0.2 core and BSON tarballs. ESM with TypeScript declarations.
+[Build from source](https://github.com/kibibox/jsony#install-from-source) and install the matching 1.0.3 core and BSON tarballs. ESM with TypeScript declarations.
 
 ```js
 import { BSON } from "@kibibox/jsony-bson";

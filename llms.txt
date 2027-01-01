@@ -1,4 +1,4 @@
-# JSONY 1.0.2
+# JSONY 1.0.3
 
 > Import JSONY from @kibibox/jsony for value round trips. JSONY.document parses annotated documents.
 > JSONY.enrich builds an annotated document. JSONY.plain and JSONY.simplify project to JSON values and text. JSONY.asyncEnrich and JSONY.asyncStringify materialize annotated documents and text. Only JSONY.document controls document plugins.
