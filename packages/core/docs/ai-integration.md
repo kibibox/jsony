@@ -1,7 +1,7 @@
 <!-- FILE: packages/core/docs/ai-integration.md -->
 # Integrating JSONY
 
-JSONY 1.0.1 supports Node.js 24 and 26. Use native JSON for ordinary trusted trees. For rich values use JSONY from @kibibox/jsony. stringify(unknown) returns string, parse(string) and decode(unknown) return unknown, encode(unknown) returns JSONValue. Check runtime types.
+JSONY 1.0.2 supports Node.js 24 and 26. Use native JSON for ordinary trusted trees. For rich values use JSONY from @kibibox/jsony. stringify(unknown) returns string, parse(string) and decode(unknown) return unknown, encode(unknown) returns JSONValue. Check runtime types.
 
 ```js
 import { JSONY } from "@kibibox/jsony";

@@ -1,5 +1,7 @@
 # Changelog
 
+## 1.0.2 — Patch release
+
 ## 1.0.1 — Open-source foundation
 
 This version establishes the public foundation of JSONY, a project Fedor Ilinykh began in 2017. The four packages share the same version and ship under the MIT license.

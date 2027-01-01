@@ -1,6 +1,6 @@
 {
   "name": "@kibibox/jsony-msgpack",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "publishConfig": {
     "access": "public",
@@ -25,7 +25,7 @@
     "test:unit": "node --import tsx --test index.test.unit.ts"
   },
   "dependencies": {
-    "@kibibox/jsony": "1.0.1",
+    "@kibibox/jsony": "1.0.2",
     "msgpackr": "2.1.5"
   },
   "sideEffects": false,

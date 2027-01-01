@@ -86,7 +86,7 @@ From the repository root, save the absolute archive paths in the same shell.
 
 ```sh
 archives="$PWD/.dev-artifacts/packages"
-core="$archives/kibibox-jsony-1.0.1.tgz"
+core="$archives/kibibox-jsony-1.0.2.tgz"
 ```
 
 Change to your application's directory, where its package.json lives. Choose **one** command below. Each adapter requires the matching core archive in the same installation.
@@ -96,13 +96,13 @@ Change to your application's directory, where its package.json lives. Choose **o
 npm install "$core"
 
 # Core with CBOR
-npm install "$core" "$archives/kibibox-jsony-cbor-1.0.1.tgz"
+npm install "$core" "$archives/kibibox-jsony-cbor-1.0.2.tgz"
 
 # Core with MessagePack
-npm install "$core" "$archives/kibibox-jsony-msgpack-1.0.1.tgz"
+npm install "$core" "$archives/kibibox-jsony-msgpack-1.0.2.tgz"
 
 # Core with BSON
-npm install "$core" "$archives/kibibox-jsony-bson-1.0.1.tgz"
+npm install "$core" "$archives/kibibox-jsony-bson-1.0.2.tgz"
 ```
 
 Keep the archives accessible for future installs. Run the JavaScript example above in a file ending in `.mjs`.

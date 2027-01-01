@@ -6,7 +6,7 @@
     "@kibibox/jsony-msgpack",
     "@kibibox/jsony-bson"
   ],
-  "version": "1.0.1",
+  "version": "1.0.2",
   "entry": "@kibibox/jsony",
   "native": {
     "entry": "@kibibox/jsony/native",
