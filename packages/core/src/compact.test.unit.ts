@@ -349,3 +349,18 @@ test("compact backing snapshots isolate source bytes and preserve partial view t
     assert.deepEqual([...result.bytes.slice(0, 6)], [9, 8, 7, 6, 5, 4]);
   }
 });
+
+test("compact backing validation checks the last byte without coercion", () => {
+  class Derived extends Uint8Array {}
+  assert.throws(() => J.stringify(new Derived(8)), /semantic plugin/);
+  for (const type of ["ArrayBuffer", "SharedArrayBuffer"]) {
+    const bytes: unknown[] = new Array(8192).fill(0);
+    const text = () => JSON.stringify({ $m: { type: "object", plugin: "jsony:js:" + type + ":1" }, bytes });
+    bytes[8191] = 255;
+    assert.equal(new Uint8Array(J.parse(text()) as ArrayBufferLike)[8191], 255);
+    for (const bad of [-1, 256, 0.5, "7", null]) {
+      bytes[8191] = bad;
+      assert.throws(() => J.parse(text()), /bytes/);
+    }
+  }
+});

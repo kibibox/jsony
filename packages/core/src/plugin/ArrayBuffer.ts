@@ -1,6 +1,6 @@
 // FILE: packages/core/src/plugin/ArrayBuffer.ts
 import type { JSONYPlugin } from "../contracts/types.ts";
-import { byteList, encodeFields, fields, read } from "./support.ts";
+import { byteList, encodeFields, fields, read, validBytes } from "./support.ts";
 export const ArrayBufferPlugin: JSONYPlugin = {
   name: "ArrayBuffer",
   semantic: "jsony:js:ArrayBuffer:1",
@@ -17,8 +17,7 @@ export const ArrayBufferPlugin: JSONYPlugin = {
   create(node, context) {
     fields(node, ["bytes"]);
     const bytes = read(node, "bytes", context);
-    if (!Array.isArray(bytes) || bytes.some((v) => !Number.isInteger(v) || v < 0 || v > 255))
-      throw new TypeError("invalid ArrayBuffer bytes");
+    if (!validBytes(bytes)) throw new TypeError("invalid ArrayBuffer bytes");
     const result = new ArrayBuffer(bytes.length);
     new Uint8Array(result).set(bytes);
     return result;

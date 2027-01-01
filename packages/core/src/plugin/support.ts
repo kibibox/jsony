@@ -21,6 +21,16 @@ export function byteList(buffer: ArrayBufferLike): number[] {
   for (let i = 0; i < view.length; i++) bytes[i] = view[i] as number;
   return bytes;
 }
+/** @internal */
+export function validBytes(bytes: unknown): bytes is number[] {
+  if (!Array.isArray(bytes)) return false;
+  for (let i = 0; i < bytes.length; i++) {
+    const byte = bytes[i];
+    if (!Number.isInteger(byte) || byte < 0 || byte > 255) return false;
+  }
+  return true;
+}
+
 export function encodeFields(
   semantic: string,
   values: Record<string, unknown>,

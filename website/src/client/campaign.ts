@@ -19,6 +19,8 @@ export interface Row {
 }
 export interface Campaign {
   schema: 1;
+  started?: string;
+  load?: { before: number[]; after: number[]; logicalCPUs: number };
   date: string;
   node: string;
   os: string;

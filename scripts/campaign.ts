@@ -6,6 +6,8 @@ import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import os from "node:os";
 import type { Campaign, Row } from "../website/src/client/campaign.ts";
+const started = new Date().toISOString();
+const initialLoad = os.loadavg();
 export function compressed(wire: string | Uint8Array) {
   return {
     gzip: gzipSync(wire).length,
@@ -118,6 +120,8 @@ export function publishResults(
     source.update(file).update(readFileSync(file));
   const data: Campaign = {
     schema: 1,
+    started,
+    load: { before: initialLoad, after: os.loadavg(), logicalCPUs: os.cpus().length },
     date: new Date().toISOString(),
     node: process.version,
     os: os.type() + " " + os.release(),

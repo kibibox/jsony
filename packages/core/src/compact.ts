@@ -14,6 +14,13 @@ export interface CompactOptions extends JSONYOptions {
 type RecordValue = Record<string, JSONValue>;
 const decimal = (x: unknown): x is string => typeof x === "string" && /^(0|-?[1-9][0-9]*)$/.test(x);
 
+// The scan has already checked the dense array and finite numbers. Keep
+// nonnumeric values on the normal path for nested metadata and references.
+function numericPayload(values: unknown[]): boolean {
+  for (let i = 0; i < values.length; i++) if (typeof values[i] !== "number") return false;
+  return true;
+}
+
 // Exact leaf envelopes only. Extra metadata (including an anchor) needs the
 // full document pass. The scan handles depth and reserved keys separately.
 function simpleLeaf(node: Record<string, unknown>, meta: unknown): boolean {
@@ -326,7 +333,7 @@ export function compactCodec(
               field === "bytes" &&
               bufferType(meta.plugin) &&
               Array.isArray(child) &&
-              child.every((b) => typeof b === "number")
+              numericPayload(child)
             ) {
               // Standard backing plugins check the numeric range before allocation.
               const slot: JSONYNode = { $m: { type: "null" }, $v: null };
